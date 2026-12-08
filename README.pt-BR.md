@@ -223,7 +223,7 @@ mindmap
 - Colunas de **desvio encontrado** e **desvio final** (desvio ± U).
 - **Parecer final** de quem analisa, que muda a condição do instrumento.
 - **Correção** de calibração salva, com registro de quem, quando e o que mudou.
-- 🤖 **Preencher os pontos com IA**: o [Leitor de Certificados com IA](https://github.com/jcesarmph-ui/LeitorCertificadosIA) lê o PDF do certificado e preenche os pontos sozinho; o PDF sai carimbado e com **assinatura digital** (lacre contra alteração). A pessoa confere e salva.
+- 🤖 **Preencher os pontos com IA**: o [Leitor de Certificados com IA](https://github.com/jcesarmph-ui/Leitor-de-Certificados-IA) lê o PDF do certificado e preenche os pontos sozinho; o PDF sai carimbado e com **assinatura digital** (lacre contra alteração). A pessoa confere e salva.
 - **Gráfico de tendência** com todos os pontos ou um por vez, exportável em PNG.
 
 </td>

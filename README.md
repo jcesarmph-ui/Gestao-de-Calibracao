@@ -226,7 +226,7 @@ mindmap
 - **Found deviation** and **final deviation** (deviation ± U) columns.
 - **Final verdict** from the reviewer, which changes the instrument's status.
 - **Correction** of a saved calibration, recording who, when and what changed.
-- 🤖 **Fill in the points with AI**: the [AI Certificate Reader](https://github.com/jcesarmph-ui/LeitorCertificadosIA) reads the certificate PDF and fills in the points automatically; the PDF comes out stamped and with a **digital signature** (tamper seal). The user checks and saves.
+- 🤖 **Fill in the points with AI**: the [AI Certificate Reader](https://github.com/jcesarmph-ui/Leitor-de-Certificados-IA) reads the certificate PDF and fills in the points automatically; the PDF comes out stamped and with a **digital signature** (tamper seal). The user checks and saves.
 - **Trend chart** with all points or one at a time, exportable as PNG.
 
 </td>

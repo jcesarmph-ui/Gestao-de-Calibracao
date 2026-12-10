@@ -1,14 +1,14 @@
 <p align="center">
   <b>🌐 Choose your language · Escolha o idioma</b><br/><br/>
-  <img src="https://img.shields.io/badge/✓_English-current-1F6FEB?style=for-the-badge" alt="English (current)"/>
-  <a href="README.pt-BR.md">
-    <img src="https://img.shields.io/badge/Português-clique_para_ler_→-2EA043?style=for-the-badge" alt="Ler em português"/>
+  <a href="README.en.md">
+    <img src="https://img.shields.io/badge/English-click_to_read_→-1F6FEB?style=for-the-badge" alt="Read in English"/>
   </a>
+  <img src="https://img.shields.io/badge/✓_Português-atual-2EA043?style=for-the-badge" alt="Português (atual)"/>
 </p>
 
 ---
 
-# Calibration Management System
+# Sistema de Gestão de Calibração
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -26,411 +26,418 @@
   <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code"/>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/area-quality_management-blue?style=flat-square" alt="Area"/>
-  <img src="https://img.shields.io/badge/type-desktop_application-orange?style=flat-square" alt="Type"/>
-  <img src="https://img.shields.io/badge/tests-pytest_(410)-brightgreen?style=flat-square" alt="Tests"/>
-  <img src="https://img.shields.io/badge/app_language-Portuguese-green?style=flat-square" alt="App language"/>
-  <img src="https://img.shields.io/badge/version-1.4.1_in_use-success?style=flat-square" alt="Version"/>
-  <img src="https://img.shields.io/badge/prototype-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Prototype"/>
+  <img src="https://img.shields.io/badge/área-gestão_da_qualidade-blue?style=flat-square" alt="Área"/>
+  <img src="https://img.shields.io/badge/tipo-aplicação_desktop-orange?style=flat-square" alt="Tipo"/>
+  <img src="https://img.shields.io/badge/testes-pytest_(410)-brightgreen?style=flat-square" alt="Testes"/>
+  <img src="https://img.shields.io/badge/idioma-pt--BR-green?style=flat-square" alt="Idioma"/>
+  <img src="https://img.shields.io/badge/versão-1.4.1_em_uso-success?style=flat-square" alt="Versão"/>
+  <img src="https://img.shields.io/badge/protótipo-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Protótipo"/>
 </p>
 
 <p align="center">
-  Desktop application that replaced a calibration schedule spreadsheet with a complete system: registry of
-  instruments and plans, calibration records with automatic evaluation based on measurement uncertainty,
-  monthly schedule, trend chart, PDF certificates, KPI dashboard, automatic monthly reports, light and dark mode
-  and simultaneous use from a network folder.
+  Aplicativo desktop que substituiu uma planilha de cronograma de calibração por um sistema completo:
+  cadastro de instrumentos e planos, registro das calibrações com avaliação automática pela incerteza
+  de medição, cronograma mensal, gráfico de tendência, certificados em PDF, painel de indicadores,
+  relatórios mensais automáticos, modo claro e escuro e uso simultâneo numa pasta de rede.
 </p>
 
 <p align="center">
-  <a href="#-overview">Overview</a> •
-  <a href="#-in-numbers">In numbers</a> •
-  <a href="#-screens">Screens</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-how-the-result-is-evaluated">How it works</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-data-model">Data model</a> •
-  <a href="#️-how-it-was-built">Development</a> •
-  <a href="#-from-prototype-to-final-program">History</a> •
-  <a href="#-repository-structure">Structure</a>
+  <a href="#-visão-geral">Visão Geral</a> •
+  <a href="#-em-números">Em números</a> •
+  <a href="#-telas">Telas</a> •
+  <a href="#-funcionalidades">Funcionalidades</a> •
+  <a href="#-como-o-resultado-é-avaliado">Como funciona</a> •
+  <a href="#-arquitetura">Arquitetura</a> •
+  <a href="#-modelo-de-dados">Modelo de dados</a> •
+  <a href="#️-como-foi-desenvolvido">Desenvolvimento</a> •
+  <a href="#-do-protótipo-ao-programa-final">História</a> •
+  <a href="#-estrutura-do-repositório">Estrutura</a>
 </p>
 
 ---
 
-## 📌 Overview
+## 📌 Visão Geral
 
-The **Calibration Management System** structures and simplifies the management of measuring instrument
-calibrations, replacing a workflow based on **huge spreadsheets** with a desktop application backed by structured
-storage, now **in use at the company**.
+O **Sistema de Gestão de Calibração** estrutura e simplifica o gerenciamento de calibrações dos
+instrumentos de medição, substituindo um fluxo de trabalho baseado em **planilhas extensas** por um
+aplicativo desktop com armazenamento estruturado — hoje **em uso na empresa**.
 
-The application centralizes technical information and operational records, making it easier to look up
-equipment, organize calibration plans and follow the history.
+A aplicação centraliza informações técnicas e registros operacionais, facilitando a consulta dos
+equipamentos, a organização dos planos de calibração e o acompanhamento do histórico.
 
-The project applies concepts of software development, data modeling, automation of administrative processes and
-continuous improvement in a **quality management** setting.
+O projeto aplica conceitos de desenvolvimento de software, modelagem de dados, automação de processos
+administrativos e melhoria contínua em um cenário relacionado à **gestão da qualidade**.
 
-> [!NOTE]
-> The application interface is in Portuguese, since it is used by a Brazilian company. Interface labels appear in
-> bold below, translated.
-
-| ❌ Problem | 💡 Solution | ✅ Result |
+| ❌ Problema | 💡 Solução | ✅ Resultado |
 |---|---|---|
-| Schedule kept in a **huge spreadsheet**, with one tab per instrument, slow and freezing from too many tabs and formulas. | **Desktop application** (PySide6 + SQLite) with the data imported from the spreadsheet, without changing it. | **2.4 MB** database even with 20 years of simulated use; schedule calculated in **0.014 s**. |
-| Manual evaluation of each point, prone to forgetting the **measurement uncertainty (U)**. | **Automatic** result while typing, always including U; without U, saving is blocked. | No point approved "by rounding": the whole `value ± U` range must fit within the tolerance. |
-| Due dates hard to see. | **Monthly schedule**, panels at the top, projection of future months and estimated cost. | Overdue and pending items for the month visible as soon as the program opens. |
-| Spreadsheet opened by several people at the same time, with no server. | **Edit lock** in a network folder: one person edits, the others view and can request their turn. | Safe use from more than one computer, without a server or IT. |
-| Old program (Streamlit prototype) started a local server and a browser; through the `.exe` it took 10–15 s. | Lightweight `.exe` on the network that copies the program to the PC once per version. | Opens in **~2 s** over the network; updating = replacing a folder. |
-| Certificates kept in a **physical paper folder**. | **Certificate PDF** attached to each calibration and a **Certificates** tab. | Certificate opened with **one click**, checked against tampering (SHA-256). |
-| No view of **costs and deadlines**; reports put together by hand. | **KPI dashboard** built by the user + **monthly PDF report**, saved automatically. | Cost, deadlines and instruments **closest to the limit** on one screen; report ready on the 1st day of the month. |
+| Cronograma numa **planilha enorme**, com uma aba por instrumento, lenta e travando por excesso de abas e fórmulas. | **Aplicativo desktop** (PySide6 + SQLite) com os dados importados da planilha, sem alterá-la. | Banco de **2,4 MB** mesmo com 20 anos de uso simulado; cronograma calculado em **0,014 s**. |
+| Avaliação manual de cada ponto, sujeita a esquecer a **incerteza de medição (U)**. | Resultado **automático** enquanto se digita, sempre com a U; sem U, não deixa salvar. | Nenhum ponto aprovado "por arredondamento": a faixa inteira `valor ± U` precisa caber na tolerância. |
+| Vencimentos difíceis de enxergar. | **Cronograma por mês**, painéis no topo, projeção dos meses futuros e custo estimado. | Vencidas e pendentes do mês visíveis ao abrir o programa. |
+| Planilha aberta por várias pessoas ao mesmo tempo, sem servidor. | **Trava de edição** em pasta de rede: um edita, os outros consultam e podem pedir a vez. | Uso seguro por mais de um computador, sem servidor nem TI. |
+| Programa antigo (protótipo Streamlit) abria servidor local e navegador; pelo `.exe` levava 10–15 s. | `.exe` leve na rede que copia o programa para o PC uma vez por versão. | Abre em **~2 s** pela rede; atualizar = trocar uma pasta. |
+| Certificados guardados em **pasta física de papel**. | **PDF do certificado** anexado a cada calibração e aba **Certificados**. | Certificado aberto com **um clique**, conferido contra alteração (SHA-256). |
+| Nenhuma visão de **custos e prazos**; relatório montado à mão. | **Painel de indicadores** montado pelo próprio usuário + **relatório do mês em PDF**, guardado sozinho. | Custo, prazo e instrumentos **mais perto do limite** numa tela; relatório pronto no 1º dia do mês. |
 
 ```mermaid
 mindmap
-  root((Calibration Management))
-    Instruments
-      Registration and editing
-      Status and history
-      Spare and indicative-only flags
-    Plans and points
-      Numeric
-      Max/min limit
-      Class
-      Criterion and visual check
-      Uncertainty U
-    Calibrations
-      Automatic evaluation with U
-      Final verdict
-      Correction with audit trail
-      Trend chart
-    Schedule
-      Overdue
-      Current and next month
-      Any month and projection
-      Estimated cost
-    Network
-      Edit lock
-      View mode
-      Daily backup
-      Copy protection
-    Recycle bin
-      Soft delete
-      Safe restore
-      Protected permanent delete
-    Certificates
-      PDF per calibration
-      Tamper check
-    KPIs and reports
-      User-built dashboard
-      Monthly and yearly PDF report
-      Saved automatically
-    Appearance
-      Light and dark mode
-      Material Symbols icons
+  root((Gestão de Calibração))
+    Instrumentos
+      Cadastro e edição
+      Condição e histórico
+      Reserva e orientação indicativa
+    Planos e pontos
+      Numéricos
+      Limite máx/mín
+      Classe
+      Critério e verificação
+      Incerteza U
+    Calibrações
+      Avaliação automática com U
+      Parecer final
+      Correção com registro
+      Gráfico de tendência
+    Cronograma
+      Vencidas
+      Mês atual e seguinte
+      Qualquer mês e projeção
+      Custo estimado
+    Rede
+      Trava de edição
+      Modo consulta
+      Backup diário
+      Proteção contra cópia
+    Lixeira
+      Exclusão lógica
+      Restauração segura
+      Exclusão permanente protegida
+    Certificados
+      PDF por calibração
+      Conferência contra alteração
+    Indicadores e relatórios
+      Painel montado pelo usuário
+      Relatório do mês e do ano em PDF
+      Guardado sozinho
+    Aparência
+      Modo claro e escuro
+      Ícones Material Symbols
 ```
 
-### 🎯 Goals
+### 🎯 Objetivos
 
-| | Goal |
+| | Objetivo |
 |---|---|
-| 💻 | Digitize calibration management. |
-| 🗂️ | Organize the registry of equipment and their types. |
-| 📐 | Structure calibration plans and points. |
-| 🕓 | Centralize calibration records and history. |
-| 🔎 | Make it easier to look up and maintain the information. |
-| 📉 | Reduce reliance on huge spreadsheets and manual operations. |
-| 🔗 | Improve the organization and traceability of technical information. |
+| 💻 | Digitalizar o gerenciamento de calibrações. |
+| 🗂️ | Organizar os cadastros de equipamentos e seus respectivos tipos. |
+| 📐 | Estruturar planos e pontos de calibração. |
+| 🕓 | Centralizar os registros e o histórico das calibrações. |
+| 🔎 | Facilitar a consulta e a manutenção das informações. |
+| 📉 | Reduzir a dependência de planilhas extensas e de operações manuais. |
+| 🔗 | Melhorar a organização e a rastreabilidade das informações técnicas. |
 
-## 📊 In numbers
+---
 
-| | Number | What it means |
+## ⏱️ Impacto: antes × depois
+
+| Tarefa | ⏳ Antes | ⚡ Depois | 📉 Ganho |
+|---|---|---|---|
+| Cada uso do controle de calibração (conforme o motivo: consultar, registrar, conferir) | 5 a 15 min na planilha | 1 a 2 min no programa | ≈ **85%** menos tempo (média de ~10 min para ~1,5 min) |
+
+> Tempos em **médias estimadas** por tarefa.
+
+---
+
+## 📊 Em números
+
+| | Número | O que significa |
 |---|---|---|
-| 🧪 | **413 automated tests** | Rules, database, importer and screens tested with fictitious data (pytest; screens in *offscreen* mode). |
-| 🐍 | **~11,000 lines** of code + **~5,100** of tests | Final program written from scratch, in layers. |
-| 🔀 | **23 pull requests** in **6 phases** + 5 improvement releases | Each phase on its own branch, reviewed and approved before merging. |
-| 🏷️ | **6 versions delivered** (`v1.0.0` to `v1.4.0`) | Semantic versioning, version visible on screen. |
-| 📝 | **3 architecture decisions** (ADRs) | Switch to PySide6, network edit lock, official database location. |
-| 🗄️ | **9 database schema versions** | Automatic upgrade of the old database, without losing data. |
-| ⚡ | **~2 s** to open over the network | Previously 10–15 s. |
-| 💾 | **2.4 MB** with 20 simulated years | 2,000 calibrations; schedule in 0.014 s. |
+| 🧪 | **413 testes automáticos** | Regras, banco, importador e telas testados com dados fictícios (pytest; telas em modo *offscreen*). |
+| 🐍 | **~11.000 linhas** de código + **~5.100** de testes | Programa final escrito do zero, em camadas. |
+| 🔀 | **23 pull requests** em **6 fases** + 5 versões de melhorias | Cada fase numa branch própria, revisada e aprovada antes de juntar. |
+| 🏷️ | **6 versões entregues** (`v1.0.0` a `v1.4.0`) | Versionamento semântico, versão visível na tela. |
+| 📝 | **3 decisões de arquitetura** (ADRs) | Troca para PySide6, trava de edição em rede, lugar oficial do banco. |
+| 🗄️ | **9 versões da estrutura do banco** | Atualização automática do banco antigo, sem perder dados. |
+| ⚡ | **~2 s** para abrir pela rede | Antes, 10–15 s. |
+| 💾 | **2,4 MB** com 20 anos simulados | 2.000 calibrações; cronograma em 0,014 s. |
 
-## 📸 Screens
+## 📸 Telas
 
-> Images generated with a **fictitious database** (instruments, locations, manufacturers and people made up), with
-> no real information. Half in **dark mode** and half in **light mode**: each person chooses theirs in the program.
+> Imagens geradas com um **banco de dados fictício** (instrumentos, locais, fabricantes e pessoas
+> inventados), sem nenhuma informação real. Metade no **modo escuro** e metade no **modo claro**:
+> cada pessoa escolhe o seu no programa.
 
 <p align="center">
-  <img src="docs/telas/01_cronograma.png" alt="Calibration schedule" width="100%"/>
-  <br/><em>Home screen: the month's indicators and the schedule of every instrument, with each one's status (up to
-  date, pending, overdue) and the reason for any delay.</em>
+  <img src="docs/telas/01_cronograma.png" alt="Cronograma de calibrações" width="100%"/>
+  <br/><em>Tela inicial: indicadores do mês e cronograma de todos os instrumentos, com a situação
+  de cada um (em dia, pendente, vencida) e o motivo do atraso.</em>
 </p>
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/telas/02_instrumentos.png" alt="Instrument registry"/>
-      <br/><em>Registry: list with filters, instrument record and calibration plan (light mode).</em>
+      <img src="docs/telas/02_instrumentos.png" alt="Cadastro de instrumentos"/>
+      <br/><em>Cadastro: lista com filtros, ficha do instrumento e plano de calibração (modo claro).</em>
     </td>
     <td width="50%" align="center">
-      <img src="docs/telas/03_nova_calibracao.png" alt="Calibration record"/>
-      <br/><em>New calibration: each point is evaluated in real time, taking the uncertainty (U) into account;
-      point 4 fails because the measured range ± U goes beyond the tolerance.</em>
+      <img src="docs/telas/03_nova_calibracao.png" alt="Registro de calibração"/>
+      <br/><em>Nova calibração: cada ponto é avaliado em tempo real, considerando a incerteza (U) —
+      o ponto 4 reprova porque a faixa medida ± U passa da tolerância.</em>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/telas/04_grafico_tendencia.png" alt="Trend chart"/>
-      <br/><em>Trend chart: deviation of each point across calibrations, with the uncertainty bar and the tolerance
-      lines (light mode).</em>
+      <img src="docs/telas/04_grafico_tendencia.png" alt="Gráfico de tendência"/>
+      <br/><em>Gráfico de tendência: desvio de cada ponto ao longo das calibrações, com a barra
+      da incerteza e as linhas de tolerância (modo claro).</em>
     </td>
     <td width="50%" align="center">
-      <img src="docs/telas/05_pedido_de_edicao.png" alt="Edit lock between computers"/>
-      <br/><em>Network use: whoever opens first edits; another computer enters view mode and can request
-      editing.</em>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="docs/telas/06_indicadores_modo_claro.png" alt="KPI dashboard in light mode"/>
-      <br/><em>Version 1.2.0: KPI dashboard built by the user (cost, deadlines, laboratories, instruments closest
-      to the limit), here in light mode; each person chooses light or dark.</em>
+      <img src="docs/telas/05_pedido_de_edicao.png" alt="Trava de edição entre computadores"/>
+      <br/><em>Uso em rede: quem abre primeiro edita; outro computador entra em modo consulta e
+      pode pedir a edição.</em>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/telas/07_relatorio_mensal.png" alt="Monthly PDF report" width="70%"/>
-      <br/><em>Final monthly report in PDF, created and saved automatically on the first day of the following
-      month: figures, dashboard charts, the month's calibrations and EXCEPTIONS (delays, overdue items, failed
-      instruments).</em>
+      <img src="docs/telas/06_indicadores_modo_claro.png" alt="Painel de indicadores no modo claro"/>
+      <br/><em>Versão 1.2.0: painel de indicadores montado pelo usuário (custo, prazo, laboratórios,
+      instrumentos mais perto do limite), aqui no modo claro — cada pessoa escolhe claro ou escuro.</em>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/telas/07_relatorio_mensal.png" alt="Relatório mensal em PDF" width="70%"/>
+      <br/><em>Relatório final do mês em PDF, criado e guardado sozinho no primeiro dia do mês
+      seguinte: números, gráficos do painel, calibrações do mês e ALTERAÇÕES (atrasos, vencidas,
+      reprovados).</em>
     </td>
   </tr>
 </table>
 
-## ✨ Features
+## ✨ Funcionalidades
 
 <table>
   <tr>
     <td valign="top" width="33%">
 
-**🔧 Instruments and plans**
+**🔧 Instrumentos e planos**
 
-- Registration, editing and deactivation of instruments, with filters by status, type and location.
-- Status (**in use** / **deactivated**) with a history of dates and reasons.
-- **Spare** and **Indicative only** flags, with the colors of the physical labels.
-- Plans with **numeric, limit, class, criterion and visual check** points.
-- Viewing × editing kept separate: nothing changes without clicking **EDIT**.
-
-</td>
-    <td valign="top" width="33%">
-
-**📏 Calibrations**
-
-- Recording with each point's result **while typing**, taking the uncertainty (U) into account.
-- **Found deviation** and **final deviation** (deviation ± U) columns.
-- **Final verdict** from the reviewer, which changes the instrument's status.
-- **Correction** of a saved calibration, recording who, when and what changed.
-- 🤖 **Fill in the points with AI**: the [AI Certificate Reader](https://github.com/jcesarmph-ui/Leitor-de-Certificados-IA) reads the certificate PDF and fills in the points automatically; the PDF comes out stamped and with a **digital signature** (tamper seal). The user checks and saves.
-- **Trend chart** with all points or one at a time, exportable as PNG.
+- Cadastro, edição e desativação de instrumentos, com filtros por condição, tipo e localização.
+- Condição (**em uso** / **desativado**) com histórico de datas e motivos.
+- Marcas **Reserva** e **Orientação indicativa**, com as cores das etiquetas físicas.
+- Planos com pontos **numéricos, de limite, de classe, de critério e de verificação visual**.
+- Ver × editar separados: nada muda sem clicar em **EDITAR**.
 
 </td>
     <td valign="top" width="33%">
 
-**📅 Schedule and network**
+**📏 Calibrações**
 
-- **Monthly** schedule: overdue, pending, done and upcoming.
-- Any month, with **projection** by calibration interval and **estimated cost**.
-- **Reason for delay**, recorded without fuss.
-- **Edit lock** for several computers, **view mode** and edit requests.
-- **Daily backup**, database copy protection and **Recycle bin**.
+- Registro com o resultado de cada ponto **enquanto se digita**, considerando a incerteza (U).
+- Colunas de **desvio encontrado** e **desvio final** (desvio ± U).
+- **Parecer final** de quem analisa, que muda a condição do instrumento.
+- **Correção** de calibração salva, com registro de quem, quando e o que mudou.
+- 🤖 **Preencher os pontos com IA**: o [Leitor de Certificados com IA](https://github.com/jcesarmph-ui/Leitor-de-Certificados-IA) lê o PDF do certificado e preenche os pontos sozinho; o PDF sai carimbado e com **assinatura digital** (lacre contra alteração). A pessoa confere e salva.
+- **Gráfico de tendência** com todos os pontos ou um por vez, exportável em PNG.
+
+</td>
+    <td valign="top" width="33%">
+
+**📅 Cronograma e rede**
+
+- Cronograma **por mês**: vencidas, pendentes, feitas e próximas.
+- Qualquer mês, com **projeção** pela periodicidade e **custo estimado**.
+- **Motivo do atraso**, registrado sem alarde.
+- **Trava de edição** para vários computadores, **modo consulta** e pedido de edição.
+- **Backup diário**, proteção contra cópia do banco e **Lixeira**.
 
 </td>
   </tr>
   <tr>
     <td valign="top" width="33%">
 
-**📄 Certificates**
+**📄 Certificados**
 
-- **Certificate PDF** attached to the calibration (optional, one per calibration, replaceable).
-- **Certificates** tab: code, certificate number and date; opens with one click.
-- PDF **checked against tampering**: if the file is changed, a warning appears.
-
-</td>
-    <td valign="top" width="33%">
-
-**📊 KPIs and reports**
-
-- **User-built dashboard**, like a BI tool: choose what to see, how to group it and the chart type.
-- Cost for the month, 12 months and average, **% on time**, cost per laboratory, **closest to the limit**.
-- **Monthly PDF report** (figures, charts, calibrations and EXCEPTIONS), saved automatically.
-- **Yearly report** with the dashboard's figures and charts.
+- **PDF do certificado** anexado na calibração (opcional, um por calibração, trocável).
+- Aba **Certificados**: código, nº do certificado e data; abre com um clique.
+- PDF **conferido contra alteração**: se o arquivo for alterado, aparece aviso.
 
 </td>
     <td valign="top" width="33%">
 
-**🎨 Registry and appearance**
+**📊 Indicadores e relatórios**
 
-- **Light and dark mode**, chosen by each person and switched in real time.
-- Type and location **with suggestions** (case- and accent-insensitive): no duplicate names.
-- Code with the **next number** for the prefix (PAQ-018 → PAQ-019).
-- **Material Symbols** icons and a calendar on every date field.
+- **Painel montado pelo usuário**, como num BI: escolhe o que ver, como separar e o tipo de gráfico.
+- Custo do mês, 12 meses e médio, **% no prazo**, custo por laboratório, **mais perto do limite**.
+- **Relatório do mês em PDF** (números, gráficos, calibrações e ALTERAÇÕES), guardado sozinho.
+- **Relatório do ano** com os números e os gráficos do painel.
+
+</td>
+    <td valign="top" width="33%">
+
+**🎨 Cadastro e aparência**
+
+- **Modo claro e escuro**, escolhido por cada pessoa, trocado em tempo real.
+- Tipo e localização **com sugestões** (sem distinguir maiúsculas e acentos): sem nomes repetidos.
+- Código com **próximo número** da sigla (PAQ-018 → PAQ-019).
+- Ícones **Material Symbols** e calendário em todos os campos de data.
 
 </td>
   </tr>
 </table>
 
-On the main screen, four indicators give the month's overview (clicking one opens the list of instruments in that
-group), followed by the work tabs:
+Na tela principal, quatro indicadores dão a visão do mês — clicar em um deles abre a lista dos
+instrumentos daquele grupo —, seguidos das abas de trabalho:
 
-| Indicator | What it shows |
+| Indicador | O que mostra |
 |---|---|
-| **Instruments** | Total number of registered instruments in use. |
-| **Overdue** | Instruments whose calibration was due in a month that has already ended. |
-| **Calibrations for [month]** | Due in the current month and how many are still pending ("3 \| 2 pending"). |
-| **Calibrations for [next month]** | Due next month, to plan ahead. |
+| **Instrumentos** | Total de instrumentos em uso cadastrados. |
+| **Vencidas** | Instrumentos cuja calibração estava prevista para um mês que já terminou. |
+| **Calibrações de [mês]** | Previstas no mês atual e quantas ainda estão pendentes ("3 \| 2 pendentes"). |
+| **Calibrações de [mês seguinte]** | Previstas para o próximo mês, para planejar com antecedência. |
 
-| Tab | Features |
+| Aba | Recursos |
 |---|---|
-| 🔧 **Instruments** | List with filters and search, instrument record (view only; **EDIT** opens editing), calibration plan (**VIEW PLAN** / **EDIT PLAN**) and status history. |
-| 📏 **Calibrate** | The same list, the **NEW CALIBRATION** button and the completed calibrations; each one opens for viewing, with **EDIT**, trend chart and sending to the Recycle bin. |
-| 📅 **Schedule** | Each instrument's status today or in any month, verdict of the last calibration, cost and reason for delay. |
-| 📄 **Certificates** | PDFs of the certificates for calibrations done in the program, with search and an **Open certificate** button. |
-| 📊 **KPIs** | Figures for the month and the last 12 months + dashboard charts; **ADD CHART** opens the builder with a preview; undo the latest changes. |
-| 📑 **Reports** | Current month's report (changes with every calibration), yearly report and the list of saved final reports. |
-| 🧺 **Recycle bin** | Search, restore and protected permanent deletion of anything recorded by mistake. |
+| 🔧 **Instrumentos** | Lista com filtros e busca, ficha do instrumento (só para ver; **EDITAR** abre a edição), plano de calibração (**VER PLANO** / **EDITAR PLANO**) e histórico de condição. |
+| 📏 **Calibrar** | A mesma lista, o botão **NOVA CALIBRAÇÃO** e as calibrações feitas; cada uma abre para ver, com **EDITAR**, gráfico de tendência e envio para a Lixeira. |
+| 📅 **Cronograma** | Situação de cada instrumento hoje ou em qualquer mês, parecer da última calibração, custo e motivo do atraso. |
+| 📄 **Certificados** | PDFs dos certificados das calibrações feitas no programa, com pesquisa e botão **Abrir certificado**. |
+| 📊 **Indicadores** | Números do mês e dos 12 meses + gráficos do painel; **ADICIONAR GRÁFICO** abre o montador com prévia; desfazer as últimas mudanças. |
+| 📑 **Relatórios** | Relatório do mês atual (muda a cada calibração), relatório do ano e a lista dos relatórios finais guardados. |
+| 🧺 **Lixeira** | Busca, restauração e exclusão permanente protegida do que foi registrado por engano. |
 
-### 🧺 Recycle bin
+### 🧺 Lixeira
 
-Nothing is deleted outright: deleting sends the item to the **Recycle bin** (soft delete), from where it can be
-restored or permanently deleted.
+Nada é apagado direto: excluir manda para a **Lixeira** (exclusão lógica), de onde se restaura ou se
+exclui de vez.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active
-    Active --> RecycleBin: Send to recycle bin (confirmation + optional reason)
-    RecycleBin --> Active: Restore (parent must be active)
-    RecycleBin --> Deleted: Type EXCLUIR (no dependencies)
-    Deleted --> [*]
+    [*] --> Ativo
+    Ativo --> Lixeira: Enviar para a lixeira (confirmação + motivo opcional)
+    Lixeira --> Ativo: Restaurar (pai precisa estar ativo)
+    Lixeira --> Apagado: Digitar EXCLUIR (sem dependências)
+    Apagado --> [*]
 ```
 
-- Restoring requires the "parent" to be active (the plan for its points, the instrument for its calibrations).
-- Permanent deletion only by typing **EXCLUIR** ("delete"), and never for items with dependencies; a calibration
-  recorded by mistake **can** be permanently deleted (its measured points go with it).
-- A calibration sent to the Recycle bin **reverts** the status change its verdict had made; restoring it applies
-  the change again.
+- Restaurar exige que o "pai" esteja ativo (o plano para os pontos, o instrumento para as calibrações).
+- Excluir de vez só digitando **EXCLUIR**, e nunca o que tem dependências; calibração registrada por
+  engano **pode** ser excluída de vez (leva junto os pontos medidos).
+- Calibração enviada à Lixeira **desfaz** a mudança de condição que o parecer dela tinha feito;
+  restaurar refaz.
 
-## 🧠 How the result is evaluated
+## 🧠 Como o resultado é avaliado
 
-Each calibration point is evaluated taking the **measurement uncertainty (U)** into account: the full range
-`[value − U, value + U]` must stay within the point's limits.
+Cada ponto de calibração é avaliado considerando a **incerteza de medição (U)**: a faixa completa
+`[valor − U, valor + U]` precisa ficar dentro dos limites do ponto.
 
 ```mermaid
 flowchart TD
-    A["Certificate value"] --> B{"Uncertainty (U)<br/>entered?"}
-    B -->|No| N["⚪ Not evaluated<br/>(saving blocked)"]
-    B -->|"Not applicable<br/>(- or N/A)"| V["Evaluated by value only"]
-    B -->|Yes| C["Range = error ± U"]
-    C --> D{"Whole range within<br/>the tolerance?"}
+    A["Valor do certificado"] --> B{"Incerteza (U)<br/>informada?"}
+    B -->|Não| N["⚪ Não avaliado<br/>(não deixa salvar)"]
+    B -->|"Não se aplica<br/>(- ou N/A)"| V["Avaliado só pelo valor"]
+    B -->|Sim| C["Faixa = erro ± U"]
+    C --> D{"Faixa inteira dentro<br/>da tolerância?"}
     V --> D
-    D -->|Yes| OK["🟢 Pass"]
-    D -->|No| NOK["🔴 Fail"]
+    D -->|Sim| OK["🟢 Aprovado"]
+    D -->|Não| NOK["🔴 Reprovado"]
 ```
 
-| Point type | How it is evaluated |
+| Tipo de ponto | Como é avaliado |
 |---|---|
-| **Numeric with nominal value** | `(measured − nominal) ± U` within the tolerance. |
-| **Numeric without a fixed nominal** | The certificate's **error** is entered (e.g., external laboratory); error ± U within the tolerance. |
-| **Limit** | `measured + U ≤ maximum` and/or `measured − U ≥ minimum`. |
-| **Class, criterion and visual check** | The person calibrating chooses **Pass** or **Fail**. |
+| **Numérico com nominal** | `(medido − nominal) ± U` dentro da tolerância. |
+| **Numérico sem nominal fixo** | Digita-se o **erro** do certificado (ex.: laboratório externo); erro ± U dentro da tolerância. |
+| **Limite** | `medido + U ≤ máximo` e/ou `medido − U ≥ mínimo`. |
+| **Classe, critério e verificação** | Quem calibra escolhe **Aprovado** ou **Reprovado**. |
 
-The **final deviation** shown on screen is the deviation plus U on the side closest to the tolerance; it is the
-number that decides the result:
+O **desvio final** mostrado na tela é o desvio somado à U do lado mais perto da tolerância — é o número
+que decide o resultado:
 
 ```mermaid
 flowchart LR
-    E["Value found<br/>9.8"] --> D["Found deviation<br/>9.8 − 10 = −0.2"]
-    D --> F{"± U (0.1)"}
-    F -->|"−0.3 (closer to −0.5)"| R["Final deviation −0.3<br/>within ± 0.5 → ✅"]
-    F -.->|"−0.1 (farther)"| X["discarded"]
+    E["Valor encontrado<br/>9,8"] --> D["Desvio encontrado<br/>9,8 − 10 = −0,2"]
+    D --> F{"± U (0,1)"}
+    F -->|"−0,3 (mais perto de −0,5)"| R["Desvio final −0,3<br/>dentro de ± 0,5 → ✅"]
+    F -.->|"−0,1 (mais longe)"| X["descartado"]
 ```
 
-After the points, **the reviewer** decides the final verdict:
+Depois dos pontos, **quem analisa** decide o parecer final:
 
 ```mermaid
 flowchart LR
-    M["Measured points<br/>(with U)"] --> A["Result from the points<br/>automatic"]
-    A --> P{"Final verdict<br/>(reviewer)"}
-    P -->|Pass| U["🟢 In use"]
-    P -->|Indicative only| O["🟡 In use + indicative<br/>only flag"]
-    P -->|Fail - Deactivated| D["⚫ Deactivated<br/>removed from the schedule"]
+    M["Pontos medidos<br/>(com U)"] --> A["Resultado pelos pontos<br/>automático"]
+    A --> P{"Parecer final<br/>(quem analisa)"}
+    P -->|Aprovado| U["🟢 Em uso"]
+    P -->|Orientação indicativa| O["🟡 Em uso + marca de<br/>orientação indicativa"]
+    P -->|Reprovado - Desativado| D["⚫ Desativado<br/>sai do cronograma"]
 ```
 
-| Color | Status |
+| Cor | Situação |
 |---|---|
-| 🟢 Green | Pass / done / up to date |
-| 🔴 Red | Fail / overdue / error |
-| 🟡 Yellow | Pending / warning / not evaluated |
-| ⚪ Gray | States without evaluation |
+| 🟢 Verde | Aprovado / feito / em dia |
+| 🔴 Vermelho | Reprovado / vencido / erro |
+| 🟡 Amarelo | Pendência / aviso / não avaliado |
+| ⚪ Cinza | Estados sem avaliação |
 
 > [!NOTE]
-> Numeric points without an uncertainty entered are **not** calculated as if the uncertainty were zero: saving is
-> blocked until U is entered. Each calibration keeps a **"snapshot" of the plan** from the day it was done:
-> correcting the plan later does not change past calibrations.
+> Pontos numéricos sem incerteza preenchida **não** são calculados como se a incerteza fosse zero —
+> salvar é bloqueado até a U ser informada. Cada calibração guarda uma **"foto" do plano** do dia em que
+> foi feita: corrigir o plano depois não altera calibrações antigas.
 
-## 🧱 Architecture
+## 🧱 Arquitetura
 
-The program follows a layered architecture: the **screen** knows nothing about SQL, and the **rules** know nothing
-about either the screen or the database, which is why they are tested on their own.
+O programa segue uma arquitetura em camadas: a **tela** não conhece SQL, e as **regras** não conhecem
+nem a tela nem o banco — por isso são testadas sozinhas.
 
 ```mermaid
 flowchart TD
-    U["👤 User"] --> UI["🖥️ PySide6 interface<br/>window, tabs, chart"]
-    UI --> R["📦 Repository<br/>single gateway to the database"]
-    R --> G["⚙️ Rules<br/>evaluation, schedule, status,<br/>recycle bin, lock, location"]
-    R --> DB[("💾 SQLite<br/>network folder")]
-    DB -.->|once a day| BK[("🗄️ backup/<br/>last 30 copies")]
-    P["📊 Original spreadsheet<br/>(read only)"] --> I["📥 Importer"] --> DB
+    U["👤 Usuário"] --> UI["🖥️ Interface PySide6<br/>janela, abas, gráfico"]
+    UI --> R["📦 Repositório<br/>única porta para o banco"]
+    R --> G["⚙️ Regras<br/>avaliação, cronograma, condição,<br/>lixeira, trava, localização"]
+    R --> DB[("💾 SQLite<br/>pasta de rede")]
+    DB -.->|1x por dia| BK[("🗄️ backup/<br/>últimas 30 cópias")]
+    P["📊 Planilha original<br/>(somente leitura)"] --> I["📥 Importador"] --> DB
 ```
 
-Distribution on the network, without a server:
+Distribuição na rede, sem servidor:
 
 ```mermaid
 flowchart LR
-    REDE["📁 Network folder<br/>Calibração de Instrumentos.exe<br/>(launcher, 2.5 MB)"] -->|"once per version"| PC["💻 Copy of the program<br/>on the computer"]
-    PC -->|"opens in ~2 s"| APP["🖥️ Program"]
-    APP <-->|"reads and writes"| DB[("💾 Database on the network<br/>one for everyone")]
+    REDE["📁 Pasta da rede<br/>Calibração de Instrumentos.exe<br/>(lançador, 2,5 MB)"] -->|"1x por versão"| PC["💻 Cópia do programa<br/>no computador"]
+    PC -->|"abre em ~2 s"| APP["🖥️ Programa"]
+    APP <-->|"lê e grava"| DB[("💾 Banco na rede<br/>um só para todos")]
 ```
 
-| Technology | Use in the project |
+| Tecnologia | Aplicação no projeto |
 |---|---|
-| Python | Implementation of the rules, the database and the interface. |
-| PySide6 | Native desktop interface, with no server or browser; standardized dark theme. |
-| SQLite | Database prepared for a network folder (rollback journal, automatic waiting, daily backup). |
-| AI Certificate Reader | Own project (scikit-learn + local OCR, free) used as a library: reads the certificate and fills in the points. |
-| pyHanko | Digital signature of the PDF approved by the reader (tamper seal). |
-| Matplotlib | Trend chart embedded in the window (exportable as PNG) and KPI dashboard charts, in the window and in the reports. |
-| QPdfWriter (Qt) | Monthly and yearly PDF reports, on A4 pages, with no extra software. |
-| Material Symbols | Google icons (Apache 2.0 license), recolored for the light or dark theme. |
-| openpyxl | Reading the original schedule spreadsheet, including the cells' display format. |
-| PyInstaller | Packaging as `.exe` (lightweight launcher + program in a folder). |
-| pytest + ruff | Automated tests with fictitious data and code standardization. |
-| Git + GitHub | Branch and pull request per phase, version tags, decisions recorded in ADRs. |
-| Claude Code | AI-assisted development: rules defined and each step approved by the author. |
+| Python | Implementação das regras, do banco e da interface. |
+| PySide6 | Interface desktop nativa, sem servidor nem navegador; tema escuro padronizado. |
+| SQLite | Banco preparado para pasta de rede (journal tradicional, espera automática, backup diário). |
+| Leitor de Certificados com IA | Projeto próprio (scikit-learn + OCR local, gratuito) usado como biblioteca: lê o certificado e preenche os pontos. |
+| pyHanko | Assinatura digital do PDF aprovado pelo leitor (lacre contra alteração). |
+| Matplotlib | Gráfico de tendência embutido na janela (exportável em PNG) e gráficos do painel de indicadores, na janela e nos relatórios. |
+| QPdfWriter (Qt) | Relatórios mensais e anuais em PDF, em folha A4, sem programa extra. |
+| Material Symbols | Ícones do Google (licença Apache 2.0), repintados na cor do tema claro ou escuro. |
+| openpyxl | Leitura da planilha de cronograma original, incluindo o formato de exibição das células. |
+| PyInstaller | Empacotamento em `.exe` (lançador leve + programa em pasta). |
+| pytest + ruff | Testes automáticos com dados fictícios e padronização do código. |
+| Git + GitHub | Branch e pull request por fase, tags de versão, decisões registradas em ADRs. |
+| Claude Code | Desenvolvimento assistido por IA: regras definidas e cada etapa aprovada pelo autor. |
 
-## 💾 Data model
+## 💾 Modelo de dados
 
-Main tables of the final program (schema version 9, upgraded automatically with each version; the 1.2.0 tables
-were added without changing the version, so that the previous version could still open the database). Table and
-column names are in Portuguese, for example `instrumentos` (instruments), `planos` (plans), `calibracoes`
-(calibrations), `condicoes` (status history) and `certificados` (certificates).
+Principais tabelas do programa final (estrutura na versão 9, atualizada sozinha a cada versão; as
+tabelas da 1.2.0 entraram sem mudar a versão, para a versão anterior ainda abrir o banco):
 
 ```mermaid
 erDiagram
-    planos ||--o{ pontos_plano : "defines"
-    planos ||--o{ instrumentos : "is applied to"
-    instrumentos ||--o{ calibracoes : "receives"
-    instrumentos ||--o{ condicoes : "status history"
-    instrumentos ||--o{ marcas_indicativa : "flag history"
-    calibracoes ||--o{ pontos_calibracao : "records (with plan snapshot)"
-    calibracoes ||--o{ correcoes_calibracao : "audit trail"
-    pontos_plano |o--o{ pontos_calibracao : "originates"
-    calibracoes ||--o| certificados : "certificate PDF"
+    planos ||--o{ pontos_plano : "define"
+    planos ||--o{ instrumentos : "é aplicado a"
+    instrumentos ||--o{ calibracoes : "recebe"
+    instrumentos ||--o{ condicoes : "histórico de condição"
+    instrumentos ||--o{ marcas_indicativa : "histórico da marca"
+    calibracoes ||--o{ pontos_calibracao : "registra (com foto do plano)"
+    calibracoes ||--o{ correcoes_calibracao : "auditoria"
+    pontos_plano |o--o{ pontos_calibracao : "origina"
+    calibracoes ||--o| certificados : "PDF do certificado"
 
     instrumentos {
         int id PK
@@ -531,293 +538,293 @@ erDiagram
 ```
 
 > [!TIP]
-> The `excluido_em` (deleted at) and `motivo_exclusao` (deletion reason) columns implement the Recycle bin through
-> **soft delete**; the `trava_edicao` (edit lock) table has at most one row: whoever is editing right now.
+> As colunas `excluido_em` e `motivo_exclusao` implementam a Lixeira por **exclusão lógica**; a tabela
+> `trava_edicao` tem no máximo uma linha: quem está editando agora.
 
-## 🛠️ How it was built
+## 🛠️ Como foi desenvolvido
 
-| Practice | How it was applied |
+| Prática | Como foi aplicada |
 |---|---|
-| 🧭 **Phases with deliveries** | Roadmap in 6 phases; each one on a **branch** with a **pull request**, merged only after approval. |
-| 📸 **Approval by screenshot** | Each screen change produced "photos" of the window (without opening it) for approval before moving on. |
-| 🧪 **Tests first in the rules** | Evaluation, schedule and recycle bin rules rewritten from scratch with tests; always fictitious data. |
-| 📝 **Recorded decisions** | Architecture choices in ADRs (`docs/decisoes/`): the reasoning is kept. |
-| 🏷️ **Semantic versioning** | `0.x` during development (one version per phase), `1.0.0` when it went into use, a Git tag per version. |
-| 🧑‍🔬 **Real-use test** | Before delivery, a test copy was used under real conditions; every finding became a fix. |
-| 🔒 **Protected data** | The original spreadsheet is only read (from a copy, checked by SHA-256); no real data in the repository. |
-| 🤖 **AI as a tool** | Developed with Claude Code: the author defines the business rules, reviews and approves each step. |
+| 🧭 **Fases com entrega** | Roteiro em 6 fases; cada uma numa **branch** com **pull request**, juntada só depois de aprovada. |
+| 📸 **Aprovação por foto** | Cada mudança de tela gerou "fotos" da janela (sem abri-la) para aprovação antes de seguir. |
+| 🧪 **Testes primeiro nas regras** | Regras de avaliação, cronograma e lixeira refeitas do zero com testes; dados sempre fictícios. |
+| 📝 **Decisões registradas** | Escolhas de arquitetura em ADRs (`docs/decisoes/`): o porquê fica guardado. |
+| 🏷️ **Versionamento semântico** | `0.x` durante o desenvolvimento (uma versão por fase), `1.0.0` na entrada em uso, tag Git por versão. |
+| 🧑‍🔬 **Teste de uso real** | Antes da entrega, uma cópia de teste foi usada em condições reais; cada achado virou correção. |
+| 🔒 **Dados protegidos** | A planilha original só é lida (de uma cópia, conferida por SHA-256); nenhum dado real no repositório. |
+| 🤖 **IA como ferramenta** | Desenvolvimento com Claude Code: o autor define as regras de negócio, revisa e aprova cada etapa. |
 
-### 🗺️ Roadmap
+### 🗺️ Roteiro
 
-- [x] Phase 0: Foundation (structure, version, tests, architecture decisions)
-- [x] Phase 1: Spreadsheet importer + checking report
-- [x] Phase 2: Evaluation, schedule, recycle bin and deactivation rules, with tests
-- [x] Phase 3: Database prepared for network use, with automatic backup
-- [x] Phase 4: PySide6 interface (instrument status, final verdict, trend chart, recycle bin and edit lock for
-  network use)
-- [x] Phase 5: Improvements and fixes (new plan from the screen, calibration correction with audit trail, schedule
-  for any month with estimated cost, reason for delay, copy protection)
-- [x] Phase 6: Network-ready program, real-use test and version `1.0.0` in use at the company (November 2026)
-- [x] Version `1.1.0`: adjustments from the first real use (keyboard, deviation columns, chart, calendar)
-- [x] Version `1.2.0`: PDF certificates, light and dark mode, KPI dashboard, monthly and yearly reports, registry
-  without duplicate names
-- [x] Version `1.3.0`: trend chart per point (final deviation, one color per year)
-- [x] Version `1.4.0`: AI certificate reader inside New calibration
+- [x] Fase 0 — Fundação (estrutura, versão, testes, decisões de arquitetura)
+- [x] Fase 1 — Importador da planilha + relatório de conferência
+- [x] Fase 2 — Regras de avaliação, cronograma, lixeira e desativação, com testes
+- [x] Fase 3 — Banco preparado para uso em rede, com backup automático
+- [x] Fase 4 — Interface PySide6 (condição do instrumento, parecer final, gráfico de tendência,
+  lixeira e trava de edição para uso em rede)
+- [x] Fase 5 — Melhorias e correções (plano novo pela tela, correção de calibração com registro,
+  cronograma de qualquer mês com custo estimado, motivo do atraso, proteção contra cópia)
+- [x] Fase 6 — Programa para a rede, teste de uso real e versão `1.0.0` em uso na empresa (novembro de 2026)
+- [x] Versão `1.1.0` — ajustes do primeiro uso real (teclado, colunas de desvio, gráfico, calendário)
+- [x] Versão `1.2.0` — certificados em PDF, modo claro e escuro, painel de indicadores, relatórios
+- [x] Versão `1.3.0` — gráfico de tendência por ponto (desvio final, uma cor por ano)
+- [x] Versão `1.4.0` — leitor de certificados com IA dentro da Nova calibração
+  mensais e anuais, cadastro sem nomes repetidos
 
-## 🔄 From prototype to final program
+## 🔄 Do protótipo ao programa final
 
-The system started as a **Streamlit prototype** ([described below](#-streamlit-prototype)), built with the help of
-ChatGPT, which needed to start a local server and the browser. The **final program** was rebuilt from scratch as a
-**PySide6 desktop application**, using the prototype as a reference for rules and features, with the same visual
-identity as the other internal programs (dark theme, band layout, version on screen), and has been **in use at the
-company since November 2026**.
+O sistema nasceu como um **protótipo em Streamlit** ([descrito abaixo](#-protótipo-streamlit)), feito
+com apoio do ChatGPT, que precisava abrir um servidor local e o navegador. O **programa final** foi
+refeito do zero como **aplicativo desktop em PySide6**, usando o protótipo como referência de regras e
+funcionalidades, com a mesma identidade visual dos demais programas internos (tema escuro, layout em
+faixas, versão na tela) — e está **em uso na empresa desde novembro de 2026**.
 
 <details open>
-<summary><b>📥 Phase 1: Spreadsheet importer</b></summary>
+<summary><b>📥 Fase 1 — Importador da planilha</b></summary>
 
 ```mermaid
 flowchart LR
-    P["📊 Schedule spreadsheet<br/>(read only)"] --> I["⚙️ Importer"]
-    I --> B[("💾 New database<br/>instruments, plans and points")]
-    I --> R["📋 Checking report"]
-    R --> H["👤 Human review"]
+    P["📊 Planilha de cronograma<br/>(somente leitura)"] --> I["⚙️ Importador"]
+    I --> B[("💾 Banco novo<br/>instrumentos, planos e pontos")]
+    I --> R["📋 Relatório de conferência"]
+    R --> H["👤 Revisão humana"]
 ```
 
-**Phase 1: Spreadsheet importer.** The program replaces a large, hard-to-maintain schedule spreadsheet. The
-importer reads the spreadsheet **without changing it** and builds the new database with everything needed to
-record **new** calibrations:
+**Fase 1 — Importador da planilha.** O programa substitui uma planilha de cronograma grande e difícil de
+manter. O importador lê a planilha **sem alterá-la** e monta o banco novo com tudo o que é preciso para
+fazer **novas** calibrações:
 
-- active instruments (deactivated ones are left out; instruments without a plan are still included);
-- plans with **numeric, limit, class, criterion and visual check** points;
-- tolerances also read from the **cell's display format** (e.g., `0.007` displayed as `± 0,007`);
-- the uncertainty (U) of each point taken from the **most recent calibration** that reports it;
-- a report for human checking, with what was imported, what was left out and why.
+- instrumentos ativos (desativados ficam de fora; instrumentos sem plano entram mesmo assim);
+- planos com pontos **numéricos, de limite, de classe, de critério e de verificação visual**;
+- tolerâncias lidas também pelo **formato de exibição da célula** (ex.: `0.007` exibido como `± 0,007`);
+- incerteza (U) de cada ponto vinda da **calibração mais recente** que a informa;
+- relatório para conferência humana, com o que entrou, o que ficou de fora e o motivo.
 
-The database starts **with no calibrations**: the old history stays in the spreadsheet, for reference only.
+O banco começa **sem calibrações**: o histórico antigo continua na planilha, só para consulta.
 </details>
 
 <details>
-<summary><b>⚙️ Phase 2: Business rules, rewritten from scratch with tests</b></summary>
+<summary><b>⚙️ Fase 2 — Regras de negócio, refeitas do zero com testes</b></summary>
 
-**Phase 2: Business rules, rewritten from scratch with tests.** The rules live in their own layer, which knows
-nothing about the screen or the database, and each one was defined together with the people who use the system
-day to day.
+**Fase 2 — Regras de negócio, refeitas do zero com testes.** As regras ficam numa camada própria, que
+não conhece a tela nem o banco, e cada uma foi definida junto com quem usa o sistema no dia a dia.
 
-| Rule | What changed compared with the prototype |
+| Regra | O que mudou em relação ao protótipo |
 |---|---|
-| Per-point evaluation with uncertainty (U) | Now covers **limit** points (max./min.) and points **without a fixed nominal**, evaluated by the error reported on the external laboratory's certificate. |
-| Overall calibration result | A blank point is **no longer ignored**: the calibration is only saved with every point filled in or marked as "not applicable", with a reason. "Approved with restriction" is now called **"Approved as indicative only"**, the term used at the company. |
-| Schedule | Tracking **by month**, the way the company works (day 1 to the last day): what is due becomes "pending this month" and only counts as overdue when the month ends; "next 30 days" is replaced by "next month". New group **"No calibration in the program"**, which tracks the transition from the spreadsheet until every instrument has its first calibration recorded. |
-| Recycle bin | A calibration recorded by mistake **can** be permanently deleted. |
-| Deactivation | New: an instrument no longer in use goes to **Deactivated**, with reason and date, and can be **reactivated** without losing its history. |
+| Avaliação por ponto com a incerteza (U) | Passa a cobrir pontos de **limite** (máx./mín.) e pontos **sem nominal fixo**, avaliados pelo erro informado no certificado do laboratório externo. |
+| Resultado geral da calibração | Ponto em branco **não é mais ignorado**: a calibração só é salva com todos os pontos preenchidos ou marcados como "não aplicável", com motivo. "Aprovado com restrição" passa a se chamar **"Aprovado como orientação indicativa"**, o termo usado na empresa. |
+| Cronograma | Acompanhamento **por mês**, como a empresa trabalha (dia 1 ao último dia): o que está previsto vira "pendente este mês" e só conta como vencido quando o mês termina; no lugar de "próximos 30 dias" entra "próximo mês". Novo grupo **"Sem calibração no programa"**, que acompanha a transição da planilha até todos os instrumentos terem a primeira calibração registrada. |
+| Lixeira | Calibração registrada por engano **pode** ser excluída permanentemente. |
+| Desativação | Novo: instrumento que deixou de ser usado vai para **Desativados**, com motivo e data, e pode ser **reativado** sem perder o histórico. |
 
 ```mermaid
 flowchart TD
-    A["Certificate value"] --> B{"Uncertainty (U)<br/>entered?"}
-    B -->|No| N["⚪ Not evaluated<br/>(saving blocked)"]
-    B -->|Yes| C["Range = error ± U"]
-    C --> D{"Whole range within<br/>the tolerance?"}
-    D -->|Yes| OK["🟢 Pass"]
-    D -->|No| NOK["🔴 Fail"]
+    A["Valor do certificado"] --> B{"Incerteza (U)<br/>informada?"}
+    B -->|Não| N["⚪ Não avaliado<br/>(não deixa salvar)"]
+    B -->|Sim| C["Faixa = erro ± U"]
+    C --> D{"Faixa inteira dentro<br/>da tolerância?"}
+    D -->|Sim| OK["🟢 Aprovado"]
+    D -->|Não| NOK["🔴 Reprovado"]
 ```
 </details>
 
 <details>
-<summary><b>🌐 Phase 3: Database for use in a network folder</b></summary>
+<summary><b>🌐 Fase 3 — Banco para uso em pasta de rede</b></summary>
 
-**Phase 3: Database for use in a network folder.** The program lives in a shared folder, with no server, and is
-sometimes opened by more than one person. The database was prepared for that:
+**Fase 3 — Banco para uso em pasta de rede.** O programa fica numa pasta compartilhada, sem servidor,
+e às vezes é aberto por mais de uma pessoa. O banco foi preparado para isso:
 
-| Concern | How it was solved |
+| Cuidado | Como foi resolvido |
 |---|---|
-| A single place talks to the database | **Repository class**: the screen never writes SQL; switching databases in the future changes a single file. |
-| Network folder | SQLite's traditional rollback journal mode (WAL mode does not work over a network), automatic waiting when someone else is writing, and short transactions. |
-| Data loss | **Automatic daily backup**, taken before any schema upgrade; keeps the 30 most recent copies and never leaves a "half-written" copy. |
-| Reliable history | Each calibration keeps a **"snapshot" of the plan's points** (nominal, tolerance, uncertainty) from the day it was done: correcting the plan later does not change past calibrations. |
-| Program updates | The old database is **upgraded automatically** to the new schema, without losing data. |
+| Um só lugar fala com o banco | **Classe repositório**: a tela nunca escreve SQL; trocar de banco no futuro muda um único arquivo. |
+| Pasta de rede | Modo de diário tradicional do SQLite (o modo WAL não funciona em rede), espera automática quando outra pessoa está gravando e transações curtas. |
+| Perda de dados | **Backup diário automático**, feito antes de qualquer atualização da estrutura; guarda as 30 cópias mais recentes e nunca deixa uma cópia "pela metade". |
+| Histórico confiável | Cada calibração guarda uma **"foto" dos pontos do plano** (nominal, tolerância, incerteza) do dia em que foi feita: corrigir o plano depois não altera calibrações antigas. |
+| Atualizações do programa | O banco antigo é **atualizado sozinho** para a estrutura nova, sem perder dados. |
 
 ```mermaid
 flowchart LR
-    T["🖥️ Screen"] --> R["📦 Repository"]
-    R --> G["⚙️ Rules<br/>evaluation, schedule, recycle bin"]
-    R --> B[("💾 SQLite<br/>network folder")]
-    B -.->|once a day| K[("🗄️ backup/<br/>last 30 copies")]
+    T["🖥️ Tela"] --> R["📦 Repositório"]
+    R --> G["⚙️ Regras<br/>avaliação, cronograma, lixeira"]
+    R --> B[("💾 SQLite<br/>pasta de rede")]
+    B -.->|1x por dia| K[("🗄️ backup/<br/>últimas 30 cópias")]
 ```
 </details>
 
 <details>
-<summary><b>🖥️ Phase 4: PySide6 desktop interface</b></summary>
+<summary><b>🖥️ Fase 4 — Interface desktop em PySide6</b></summary>
 
-**Phase 4: PySide6 desktop interface.** The program got its new screen, with the same visual identity as the other
-internal programs: dark theme, band layout, logo, version on screen and fixed-meaning colors (green = correct,
-red = problem, yellow = warning). In the locations, "Indicative only" mimics the physical label (red on yellow) and
-"Spare" appears in blue.
+**Fase 4 — Interface desktop em PySide6.** O programa ganhou a tela nova, com a mesma identidade
+visual dos demais programas internos: tema escuro, layout em faixas, logo, versão na tela e cores
+com significado fixo (verde = certo, vermelho = problema, amarelo = aviso). Nas localizações,
+"Orientação indicativa" imita a etiqueta física (vermelho sobre amarelo) e "Reserva" aparece em azul.
 
-| Screen | What it does |
+| Tela | O que faz |
 |---|---|
-| **Top** | Total instruments, overdue items and tracking **by month** ("October calibrations: 3 \| 2 pending" and those for the next month). Clicking a panel opens a floating list with the instruments in that group. |
-| **Instruments** | List with filters by **status**, **type** and **location** ("I click on caliper and all calipers show up"), instrument record (with purchase cost and person in charge) and three sub-tabs: plan, calibrations and status history. |
-| **Calibration plan** | Points editable directly in the table; yellow warning for points without uncertainty (U). Changing the plan applies from then on: past calibrations keep the "snapshot" of the plan used. |
-| **Calibrations** | Full-screen recording: each point's result appears **while typing**, always taking the uncertainty (U) into account; then the reviewer chooses the **final verdict**. History, viewing each calibration's points and **trend chart**. |
-| **Schedule** | Each instrument's status in the month, with a filter and the last calibration's verdict. |
-| **Recycle bin** | Restore what was recorded by mistake or delete permanently (only by typing EXCLUIR). |
+| **Topo** | Total de instrumentos, vencidas e o acompanhamento **por mês** ("calibrações de outubro: 3 \| 2 pendentes" e as do mês seguinte). Clicar num painel abre uma lista flutuante com os instrumentos daquele grupo. |
+| **Instrumentos** | Lista com filtros por **condição**, **tipo** e **localização** ("clico em paquímetro e aparecem todos os paquímetros"), ficha do instrumento (com custo de compra e responsável) e três sub-abas: plano, calibrações e histórico de condição. |
+| **Plano de calibração** | Pontos editáveis direto na tabela; aviso em amarelo para os pontos sem incerteza (U). Mudar o plano vale daqui para a frente: calibrações antigas guardam a "foto" do plano usado. |
+| **Calibrações** | Registro em tela cheia: o resultado de cada ponto aparece **enquanto se digita**, sempre considerando a incerteza (U); depois, quem analisa escolhe o **parecer final**. Histórico, ver os pontos de cada calibração e **gráfico de tendência**. |
+| **Cronograma** | Situação de cada instrumento no mês, com filtro e o parecer da última calibração. |
+| **Lixeira** | Restaurar o que foi registrado por engano ou excluir de vez (só digitando EXCLUIR). |
 
 ```mermaid
 flowchart LR
-    M["Measured points<br/>(with U)"] --> A["Result from the points<br/>automatic"]
-    A --> P{"Final verdict<br/>(reviewer)"}
-    P -->|Pass| U["🟢 In use"]
-    P -->|Indicative only| O["🟡 Indicative only<br/>stays on the schedule"]
-    P -->|Fail - Deactivated| D["⚫ Deactivated<br/>removed from the schedule"]
+    M["Pontos medidos<br/>(com U)"] --> A["Resultado pelos pontos<br/>automático"]
+    A --> P{"Parecer final<br/>(quem analisa)"}
+    P -->|Aprovado| U["🟢 Em uso"]
+    P -->|Orientação indicativa| O["🟡 Orientação indicativa<br/>segue no cronograma"]
+    P -->|Reprovado - Desativado| D["⚫ Desativado<br/>sai do cronograma"]
 ```
 
-| New feature | What changed |
+| Novidade | O que mudou |
 |---|---|
-| **Instrument status** | Replaces the "Deactivated" tab: each instrument is **in use**, **indicative only** or **deactivated**, with a history (date, note and whether it came from a calibration or a manual change). |
-| **Final verdict** | The points' result is calculated automatically; the verdict is the reviewer's decision and **changes the instrument's status**. A calibration that failed on its points cannot receive "Pass". Sending the calibration to the Recycle bin reverts that change. |
-| **Trend chart** | One plan point at a time: the error of each calibration with the uncertainty (U) bar and the tolerance lines; the point only passes if the whole bar stays inside. Failed points in red, values on hover and PNG export. |
-| **Use by several people on the network** | **Edit lock**: whoever opens first edits; the others enter view mode (edit buttons hidden, fields locked, data refreshing automatically). Discreet text in the corner shows the mode and who is editing; clicking it **requests editing**, and the editor chooses to release or continue. The lock releases itself if the computer freezes or is idle for 30 minutes. |
-| **Performance** | Measured with 20 years of simulated use (2,000 calibrations): **2.4 MB** database and schedule calculated in **0.014 s**, the opposite of the spreadsheet, which froze from too many tabs and formulas. |
+| **Condição do instrumento** | No lugar da aba "Desativados": cada instrumento está **em uso**, como **orientação indicativa** ou **desativado**, com histórico (data, observação e se veio de uma calibração ou de uma mudança manual). |
+| **Parecer final** | O resultado dos pontos é calculado sozinho; o parecer é decisão de quem analisa e **muda a condição** do instrumento. Calibração reprovada nos pontos não pode receber "Aprovado". Enviar a calibração à Lixeira desfaz essa mudança. |
+| **Gráfico de tendência** | Um ponto do plano por vez: o erro de cada calibração com a barra da incerteza (U) e as linhas de tolerância — o ponto só é aprovado se a barra inteira ficar dentro. Ponto reprovado em vermelho, valores ao passar o mouse e exportação em PNG. |
+| **Uso por várias pessoas na rede** | **Trava de edição**: quem abre primeiro edita; os outros entram em modo consulta (botões de mudar escondidos, campos travados, dados se atualizando sozinhos). Um texto discreto no canto mostra o modo e quem está editando; clicar nele **pede a edição**, e quem edita escolhe liberar ou continuar. A trava se libera sozinha se o computador travar ou ficar 30 minutos parado. |
+| **Desempenho** | Medido com 20 anos de uso simulado (2.000 calibrações): banco com **2,4 MB** e cronograma calculado em **0,014 s** — o oposto da planilha, que travava por excesso de abas e fórmulas. |
 
 ```mermaid
 sequenceDiagram
-    participant A as 👤 Editor
-    participant B as 🗄️ Database (network folder)
-    participant C as 👤 Viewer
-    A->>B: takes the lock on opening
-    C->>B: opens later → view mode
-    loop every 30 s
-        A->>B: "still here" signal
-        C->>B: rereads the data
+    participant A as 👤 Quem edita
+    participant B as 🗄️ Banco (pasta de rede)
+    participant C as 👤 Quem consulta
+    A->>B: pega a trava ao abrir
+    C->>B: abre depois → modo consulta
+    loop a cada 30 s
+        A->>B: sinal "continuo aqui"
+        C->>B: relê os dados
     end
-    C->>B: clicks the text → requests editing
-    B-->>A: prompt: release or continue?
-    A->>B: releases
-    B-->>C: switches to editing
+    C->>B: clica no texto → pede a edição
+    B-->>A: aviso: liberar ou continuar?
+    A->>B: libera
+    B-->>C: passa para edição
 ```
 </details>
 
 <details>
-<summary><b>✨ Phase 5: Improvements and fixes</b></summary>
+<summary><b>✨ Fase 5 — Melhorias e correções</b></summary>
 
-**Phase 5: Improvements and fixes**, comparing feature by feature with the prototype:
+**Fase 5 — Melhorias e correções**, comparando funcionalidade por funcionalidade com
+o protótipo:
 
-| Improvement | What it does |
+| Melhoria | O que faz |
 |---|---|
-| **New plan from the screen** | "New plan" button on the instrument record: creates the plan and selects it; a plan created by mistake goes to the Recycle bin and keeps showing as "(in the Recycle bin)" until it is restored or replaced. |
-| **Recycle bin search** | Search by code, description or reason. |
-| **"Spare" in blue** | Just as "Indicative only" mimics the physical label, "Spare" appears in blue with white text. |
-| **Correcting a saved calibration** | Values, uncertainty (U), verdict and certificate data can be corrected (the date cannot). The result is re-evaluated using the plan "snapshot" stored in the calibration, the instrument's status follows the verdict, and **every correction is recorded** (when, who and what changed, "before → after") for auditing. |
-| **Copy protection** | The edit lock only works between people opening the same file. So the database stores its official location: opened from a copied folder, the program stays in view mode and says where the official one is (the same network folder seen through a drive letter or through `\server` does not count as a copy). It also never creates an empty database without warning. |
-| **Schedule for any month** | Selector from 12 months back to 24 months ahead: what was due, when it was done and, for future months, the **projection by each instrument's calibration interval**. |
-| **Estimated cost for the month** | Sum of the last calibration cost of each instrument due; helps plan the budget for external calibrations. |
-| **Reason for delay** | For an overdue calibration, the reason it has not been done yet is entered; when it is recorded, the reason goes with it. The delay is recorded without fuss, since sometimes it is nobody's fault. |
+| **Plano novo pela tela** | Botão "Novo plano" na ficha do instrumento: cria o plano e já o escolhe; plano criado por engano vai para a Lixeira e continua aparecendo como "(na Lixeira)" até ser restaurado ou trocado. |
+| **Pesquisa na Lixeira** | Busca por código, descrição ou motivo. |
+| **"Reserva" em azul** | Assim como a "Orientação indicativa" imita a etiqueta física, "Reserva" aparece em azul com letra branca. |
+| **Corrigir calibração salva** | Valores, incerteza (U), parecer e dados do certificado podem ser corrigidos (a data não). O resultado é reavaliado pela "foto" do plano guardada na calibração, a condição do instrumento acompanha o parecer, e **cada correção fica registrada** — quando, quem e o que mudou ("antes → depois") — para auditoria. |
+| **Proteção contra cópia** | A trava de edição só funciona entre quem abre o mesmo arquivo. Por isso o banco guarda o seu lugar oficial: aberto de uma pasta copiada, o programa fica só em consulta e avisa onde está o oficial (a mesma pasta da rede vista por letra de unidade ou por `\servidor` não conta como cópia). E nunca cria um banco vazio sem avisar. |
+| **Cronograma de qualquer mês** | Seletor de 12 meses para trás a 24 para a frente: o que estava previsto, quando foi feito e, nos meses futuros, a **projeção pela periodicidade** de cada instrumento. |
+| **Custo estimado do mês** | Soma do último custo de calibração de cada instrumento previsto — ajuda a planejar o orçamento das calibrações externas. |
+| **Motivo do atraso** | Para a calibração vencida, informa-se por que ainda não foi feita; ao registrá-la, o motivo vai junto. O atraso fica registrado sem alarde — às vezes não é culpa de ninguém. |
 </details>
 
 <details>
-<summary><b>🚀 Phase 6: Network-ready program and version 1.0.0</b></summary>
+<summary><b>🚀 Fase 6 — Programa pronto para a rede e versão 1.0.0</b></summary>
 
-**Phase 6: Network-ready program and version `1.0.0`.** Before going into use, the program went through a
-**real-use test** on a separate copy (the "TEST program", with a yellow band, for free use without affecting the
-official database). Every finding became a fix, shown by screenshot and approved before moving on:
+**Fase 6 — Programa pronto para a rede e versão `1.0.0`.** Antes de entrar em uso, o programa
+passou por um **teste de uso real** numa cópia separada (o "programa de TESTE", com faixa amarela,
+para uso livre sem afetar o banco oficial). Cada achado virou uma correção, mostrada por
+foto e aprovada antes de seguir:
 
-| Improvement | What it does |
+| Melhoria | O que faz |
 |---|---|
-| **Opens fast over the network** | The network folder shows only a small `.exe`: it copies the program to the computer once per version and opens it from there in ~2 s (previously 10–15 s). Updating = replacing a folder. |
-| **Calibrate tab** | A dedicated place to calibrate: the instrument list, the **NEW CALIBRATION** button and the completed calibrations; each one opens for viewing only, with a separate **EDIT**. |
-| **View × edit** | The instrument record and the calibration plan are **display only**; to change them, **EDIT** buttons open their own windows with a yellow "You are editing" band, so nobody changes anything by accident. |
-| **Everything clickable shows it** | Hovering highlights buttons, tabs, filters and cells; the code in the list is a button; checkboxes have outlines; a green **"✔ Saved"** notice on every save. |
-| **Spare and Indicative only flags** | Checkboxes on the record; indicative only stopped being a "status" and became an extra flag, with history. |
-| **1st calibration due** | The program starts without past calibrations, but each instrument gets its next calibration date and **is already on the schedule**. |
-| **Uncertainty "not applicable"** | Where the spreadsheet says "-" or "N/A", the point is evaluated by its value only, unlike a forgotten uncertainty, which still blocks saving. |
-| **Two computers** | In view mode, **Request editing** and **Refresh** buttons in the corner; the answer comes back in **green** (released) or **red** (declined); the screen refreshes automatically every 10 s. |
-| **Trend chart with all points** | Opens with **all points together**, each in its own color. Same tolerances → axis in deviation; different ones → axis in **% of tolerance used** (100% = at the limit). Clicking a point's name in the legend hides/shows it; one point at a time is still available, on its normal scale. |
-| **Schedule from go-live** | The month selector starts with the current and upcoming months; past months sit below, as a record, with no entries before go-live. |
-| **Scrolling** | The mouse wheel only scrolls (never changes an option by accident); **Shift + wheel** scrolls sideways. |
+| **Abre rápido pela rede** | Na pasta da rede só se vê um `.exe` pequeno: ele copia o programa para o computador uma vez por versão e abre de lá em ~2 s (antes, 10–15 s). Atualizar = trocar uma pasta. |
+| **Aba Calibrar** | Lugar próprio para calibrar: a lista de instrumentos, o botão **NOVA CALIBRAÇÃO** e as calibrações feitas; cada uma abre só para ver, com **EDITAR** à parte. |
+| **Ver × editar** | Ficha do instrumento e plano de calibração são **só apresentação**; para mudar, botões **EDITAR** abrem janelas próprias com faixa amarela "Você está editando" — ninguém altera nada sem querer. |
+| **Tudo o que é clicável se mostra** | Passar o mouse clareia botões, abas, filtros e células; o código na lista é um botão; caixinhas com contorno; aviso verde **"✔ Salvo"** a cada gravação. |
+| **Marcas Reserva e Orientação indicativa** | Caixinhas na ficha; a orientação indicativa deixou de ser "condição" e virou uma marca a mais, com histórico. |
+| **1ª calibração prevista** | O programa começa sem calibrações antigas, mas cada instrumento recebe a data da próxima calibração e **já entra no cronograma**. |
+| **Incerteza "não se aplica"** | Onde a planilha diz "-" ou "N/A", o ponto é avaliado só pelo valor — diferente de incerteza esquecida, que continua bloqueando. |
+| **Dois computadores** | No modo consulta, botões **Pedir edição** e **Atualizar** no canto; a resposta volta em **verde** (liberado) ou **vermelho** (recusado); a tela se atualiza sozinha a cada 10 s. |
+| **Gráfico de tendência com todos os pontos** | Abre com **todos os pontos juntos**, cada um com sua cor. Tolerâncias iguais → eixo no desvio; diferentes → eixo em **% da tolerância usada** (100% = no limite). Clicar no nome do ponto na legenda esconde/mostra; um ponto por vez continua disponível, na medida normal. |
+| **Cronograma a partir da implantação** | O seletor de mês começa no mês atual e nos próximos; os meses que já passaram ficam embaixo, como registro, sem registros anteriores à implantação. |
+| **Rolagem** | Roda do mouse só rola (nunca muda opção sem querer); **Shift + roda** rola para os lados. |
 </details>
 
-
 <details>
-<summary><b>🔧 Version 1.1.0: what the first real use taught</b></summary>
+<summary><b>🔧 Versão 1.1.0 — o que o primeiro uso real ensinou</b></summary>
 
-**Version `1.1.0`: what the first real use taught.** The first calibration recorded at the company surfaced some
-adjustments, made and approved by screenshot:
+**Versão `1.1.0` — o que o primeiro uso real ensinou.** Na primeira calibração registrada na
+empresa apareceram ajustes, feitos e aprovados por foto:
 
-| Improvement | What it does |
+| Melhoria | O que faz |
 |---|---|
-| **Nothing lost to the keyboard** | Enter and Esc no longer close any window (Enter used to close the calibration and whatever had been typed was lost): windows only close through the **X**, **Save** or **Cancel**. |
-| **Enter works like Excel** | In the tables, Enter confirms the value and moves down to the cell below, ready for typing. |
-| **Deviation separate from the value** | The calibration shows **Value found**, **Uncertainty (U)**, **Found deviation** (found − required) and **Final deviation**: the deviation plus U on the side closest to the tolerance (e.g., deviation −0.2 and U 0.1 → −0.3). It is the number that decides the result. |
-| **Chart with the right dates** | A calibration's points sit on the same vertical line, with the calibrations' own dates below; up to 17 points, each in a clearly different color. |
-| **Calendar in the dark theme** | The date calendar was white with white days; it now follows the theme. |
+| **Nada se perde com o teclado** | Enter e Esc não fecham mais nenhuma janela (o Enter fechava a calibração e o que estava digitado se perdia): só fecham pelo **X**, por **Salvar** ou por **Cancelar**. |
+| **Enter igual ao Excel** | Nas tabelas, o Enter confirma o valor e desce para a célula de baixo, já pronta para digitar. |
+| **Desvio separado do valor** | A calibração mostra **Valor encontrado**, **Incerteza (U)**, **Desvio encontrado** (encontrado − exigido) e **Desvio final**: o desvio somado à U do lado mais perto da tolerância (ex.: desvio −0,2 e U 0,1 → −0,3). É o número que decide o resultado. |
+| **Gráfico com as datas certas** | Os pontos de uma calibração ficam na mesma vertical, e embaixo aparecem as datas das próprias calibrações; até 17 pontos, cada um com uma cor bem diferente. |
+| **Calendário no tema escuro** | O calendário das datas estava branco com os dias em branco; agora segue o tema. |
 
 ```mermaid
 flowchart LR
-    E["Value found<br/>9.8"] --> D["Found deviation<br/>9.8 − 10 = −0.2"]
-    D --> F{"± U (0.1)"}
-    F -->|"−0.3 (closer to −0.5)"| R["Final deviation −0.3<br/>within ± 0.5 → ✅"]
-    F -.->|"−0.1 (farther)"| X["discarded"]
+    E["Valor encontrado<br/>9,8"] --> D["Desvio encontrado<br/>9,8 − 10 = −0,2"]
+    D --> F{"± U (0,1)"}
+    F -->|"−0,3 (mais perto de −0,5)"| R["Desvio final −0,3<br/>dentro de ± 0,5 → ✅"]
+    F -.->|"−0,1 (mais longe)"| X["descartado"]
 ```
 </details>
 
 <details>
-<summary><b>📊 Version 1.2.0: certificates, KPIs, reports and light mode</b></summary>
+<summary><b>📊 Versão 1.2.0 — certificados, indicadores, relatórios e modo claro</b></summary>
 
-**Version `1.2.0`: the largest since delivery.** With the program in use came the features requested by the
-Quality team's daily work, each one approved by screenshot and tested on a copy of the real database before going
-to the network:
+**Versão `1.2.0` — a maior desde a entrega.** Com o programa em uso, vieram as novidades pedidas
+pelo dia a dia da Qualidade, cada uma aprovada por foto e testada numa cópia do banco real antes de
+ir para a rede:
 
-| New feature | What it does |
+| Novidade | O que faz |
 |---|---|
-| **PDF certificates** | In a new calibration (or in EDIT) the certificate PDF is chosen; it is copied to the program folder and checked by SHA-256. Replacing it sends the previous one to the Recycle bin. **Certificates** tab with search and an **Open certificate** button; a PDF changed afterwards opens with a yellow warning. |
-| **Light and dark mode** | Sun/moon button in the corner: each person chooses, the switch happens in real time and is stored per Windows user. In light mode, the logo gets black lettering. |
-| **KPI dashboard** | Built by the user, without AI: **ADD CHART** opens a builder with lists (what to see, grouped by, only those that…, colors, period, chart type) and a real-time preview; the builder only offers what makes sense and does not allow adding an empty chart. A single dashboard for everyone, stored in the database; undo the last 3 changes. |
-| **PDF reports** | Current month's report (changes with every calibration) and, on the first day of the new month, the **final report** for the previous month is created and saved **automatically**, checked by SHA-256. Month: figures, dashboard charts, calibrations and EXCEPTIONS. Year: figures and charts. |
-| **Registry without duplicate names** | Type and location with suggestions while typing, case- and accent-insensitive; a new name asks for confirmation; similar names already in the database were merged once, on opening. |
-| **Code with prefix** | "Type (PREFIX)" list in the code field and the **next number** already filled in; duplicate codes in red in real time. |
-| **Details** | Title with the document code (DQ-05), Material Symbols icons, calendar on every date, money with cents, whole list row clickable, button to rename a plan. |
+| **Certificados em PDF** | Na nova calibração (ou no EDITAR) escolhe-se o PDF do certificado; ele é copiado para a pasta do programa e conferido por SHA-256. Trocar manda o anterior para a Lixeira. Aba **Certificados** com pesquisa e botão **Abrir certificado**; PDF alterado depois abre com aviso amarelo. |
+| **Modo claro e escuro** | Botão sol/lua no canto: cada pessoa escolhe, a troca é em tempo real e fica guardada por usuário do Windows. No claro, o logo ganha letra preta. |
+| **Painel de indicadores** | Montado pelo próprio usuário, sem IA: **ADICIONAR GRÁFICO** abre um montador com listas (o que ver, separado por, só os que…, cores, período, tipo de gráfico) e prévia em tempo real; o montador só oferece o que faz sentido e não deixa adicionar gráfico vazio. Um painel só para todos, guardado no banco; desfazer as 3 últimas mudanças. |
+| **Relatórios em PDF** | Relatório do mês atual (muda a cada calibração) e, no primeiro dia do mês novo, o **relatório final** do mês anterior é criado e guardado **sozinho**, conferido por SHA-256. Mês: números, gráficos do painel, calibrações e ALTERAÇÕES. Ano: números e gráficos. |
+| **Cadastro sem nomes repetidos** | Tipo e localização com sugestões enquanto se digita, sem distinguir maiúsculas e acentos; nome novo pede confirmação; nomes parecidos já existentes no banco foram juntados uma vez, ao abrir. |
+| **Código com sigla** | Lista "Tipo (SIGLA)" no campo do código e o **próximo número** já preenchido; código repetido em vermelho em tempo real. |
+| **Detalhes** | Título com o código do documento (DQ-05), ícones Material Symbols, calendário em toda data, dinheiro com centavos, linha inteira da lista clicável, botão para renomear plano. |
 
 ```mermaid
 flowchart LR
-    C["📏 Calibration<br/>recorded"] --> P["📊 KPI dashboard"]
-    C --> R["📑 Monthly report<br/>(updates itself)"]
+    C["📏 Calibração<br/>registrada"] --> P["📊 Painel de indicadores"]
+    C --> R["📑 Relatório do mês<br/>(muda sozinho)"]
     P --> R
-    R -->|"1st day of the new month"| F["🔒 Final report<br/>saved + SHA-256"]
+    R -->|"1º dia do mês novo"| F["🔒 Relatório final<br/>guardado + SHA-256"]
 ```
 </details>
 
-## 🧪 Streamlit prototype
+## 🧪 Protótipo (Streamlit)
 
-The prototype remains in the repository as a record of the project's history. Below is what it was like.
+O protótipo continua no repositório como registro da história do projeto. Abaixo, como ele era.
 
 <details>
-<summary><b>🗺️ Prototype map</b></summary>
+<summary><b>🗺️ Mapa do protótipo</b></summary>
 
 ```mermaid
 mindmap
-  root((Calibration Management))
-    Equipment
-      Registration and editing
-      Instrument types
-      Link to plan
-    Plans and points
-      Numeric
-      Qualitative
-      Functional
-      Minimum value
-    Calibrations
-      Per-point recording
-      Final result
-      Trend chart
-    Schedule
-      Overdue
-      Next 30 days
-      Due this month
-    Recycle bin
-      Soft delete
-      Safe restore
-      Protected permanent delete
-    Technology
+  root((Gestão de Calibração))
+    Equipamentos
+      Cadastro e edição
+      Tipos de instrumento
+      Vínculo com plano
+    Planos e pontos
+      Numéricos
+      Qualitativos
+      Funcionais
+      Valor mínimo
+    Calibrações
+      Registro por ponto
+      Resultado final
+      Gráfico de tendência
+    Cronograma
+      Vencidas
+      Próximos 30 dias
+      Previstos no mês
+    Lixeira
+      Exclusão lógica
+      Restauração segura
+      Exclusão permanente protegida
+    Tecnologia
       Python
       Streamlit
       SQLite
@@ -826,107 +833,108 @@ mindmap
 </details>
 
 <details>
-<summary><b>✨ Prototype features and screens</b></summary>
+<summary><b>✨ Funcionalidades e telas do protótipo</b></summary>
 
 <table>
   <tr>
     <td valign="top" width="33%">
 
-**🔧 Equipment Management**
+**🔧 Gestão de Equipamentos**
 
-- Registration and management of equipment.
-- Organization by equipment type.
-- Association between equipment and calibration plans.
-- Lookup of the registered information.
-
-</td>
-    <td valign="top" width="33%">
-
-**📐 Calibration Plans and Points**
-
-- Registration and organization of calibration plans.
-- Definition of calibration points.
-- Support for different point categories: numeric, qualitative, functional and minimum value.
+- Cadastro e gerenciamento de equipamentos.
+- Organização por tipos de equipamento.
+- Associação entre equipamentos e planos de calibração.
+- Consulta das informações cadastradas.
 
 </td>
     <td valign="top" width="33%">
 
-**📚 Records and History**
+**📐 Planos e Pontos de Calibração**
 
-- Recording of calibrations performed.
-- Lookup of stored records.
-- Organization of the data to follow the history.
-- Persistent storage in a local database.
+- Cadastro e organização de planos de calibração.
+- Definição de pontos de calibração.
+- Suporte a diferentes categorias de pontos: numéricos, qualitativos, funcionais e de valor mínimo.
+
+</td>
+    <td valign="top" width="33%">
+
+**📚 Registros e Histórico**
+
+- Registro das calibrações realizadas.
+- Consulta dos registros armazenados.
+- Organização dos dados para acompanhamento do histórico.
+- Armazenamento persistente em banco de dados local.
 
 </td>
   </tr>
 </table>
 
-On the main screen, four indicators gave an overview of the instrument fleet, followed by the work tabs:
+Na tela principal, quatro indicadores dão a visão geral do parque de instrumentos, seguidos das abas de
+trabalho:
 
-| Indicator | What it shows |
+| Indicador | O que mostra |
 |---|---|
-| **Equipment** | Total registered equipment. |
-| **Calibrations** | Total recorded calibrations. |
-| **Overdue** | Equipment whose last visible calibration is past its next due date. |
-| **Next 30 days** | Equipment with a calibration due in the next 30 days. |
+| **Equipamentos** | Total de equipamentos cadastrados. |
+| **Calibrações** | Total de calibrações registradas. |
+| **Vencidas** | Equipamentos cuja última calibração visível já passou da próxima data prevista. |
+| **Próximas 30 dias** | Equipamentos com calibração prevista para os próximos 30 dias. |
 
-| Tab | Features |
+| Aba | Recursos |
 |---|---|
-| 🔧 **Equipment** | Equipment registry; management of types, plans and nominal points; for each piece of equipment, the *Data*, *Edit* and *Calibrations* sub-tabs (points, final result and trend chart with PNG download). |
-| 📅 **Schedule** | Calibration schedule per equipment, equipment due in the month and list of overdue items, with colors for done, overdue, upcoming and up to date (months in Portuguese). |
-| 🧺 **Recycle bin** | Search, restore and protected permanent deletion of records sent to the recycle bin. |
+| 🔧 **Equipamentos** | Cadastro de equipamentos; gerenciamento de tipos, planos e pontos nominais; para cada equipamento, as subabas *Dados*, *Editar* e *Calibrações* (pontos, resultado final e gráfico de tendência com download em PNG). |
+| 📅 **Cronograma** | Cronograma de calibração por equipamento, equipamentos previstos para o mês e lista de vencidas, com cores para realizado, vencido, próximo e em dia (meses em português). |
+| 🧺 **Lixeira** | Busca, restauração e exclusão permanente protegida dos registros enviados à lixeira. |
 
-**How the result was evaluated in the prototype:**
+**Como o resultado era avaliado no protótipo:**
 
-Each calibration point is evaluated taking the **measurement uncertainty (U)** into account: the full range
-`[value − U, value + U]` must stay within the point's limits.
+Cada ponto de calibração é avaliado considerando a **incerteza de medição (U)**: a faixa completa
+`[valor − U, valor + U]` precisa ficar dentro dos limites do ponto.
 
 ```mermaid
 flowchart TD
-    A["Value found at the point"] --> B{"Value entered?"}
-    B -->|No| N["Not entered"]
-    B -->|Yes| C{"Uncertainty filled in?"}
-    C -->|No| X["Not evaluated: uncertainty missing"]
-    C -->|Yes| D["Range = value ± U"]
-    D --> E{"Range within the min/max and the tolerance around the nominal?"}
-    E -->|Yes| OK["✅ Pass"]
-    E -->|No| NOK["❌ Fail"]
+    A["Valor encontrado no ponto"] --> B{"Valor informado?"}
+    B -->|Não| N["Não informado"]
+    B -->|Sim| C{"Incerteza preenchida?"}
+    C -->|Não| X["Não avaliado: incerteza ausente"]
+    C -->|Sim| D["Faixa = valor ± U"]
+    D --> E{"Faixa dentro do mínimo/máximo e da tolerância em torno do nominal?"}
+    E -->|Sim| OK["✅ Aprovado"]
+    E -->|Não| NOK["❌ Reprovado"]
 ```
 
-| Color | Status |
+| Cor | Situação |
 |---|---|
-| 🟢 Green | Pass |
-| 🔴 Red | Fail |
-| 🟡 Yellow | Pending / restriction |
-| ⚪ Gray | States without evaluation |
+| 🟢 Verde | Aprovado |
+| 🔴 Vermelho | Reprovado |
+| 🟡 Amarelo | Pendência / restrição |
+| ⚪ Cinza | Estados sem avaliação |
 
 > [!NOTE]
-> The color is only visual: the stored result is not changed by it. Numeric points without an uncertainty filled
-> in are **not** recalculated as if the uncertainty were zero: saving values that depend on the missing
-> uncertainty is blocked and those points are left out of the chart, with a warning.
+> A cor é apenas visual: o resultado armazenado não é modificado por ela. Pontos numéricos sem incerteza
+> preenchida **não** são recalculados como se a incerteza fosse zero — salvar valores que dependam da
+> incerteza ausente é bloqueado e esses pontos são omitidos do gráfico, com aviso.
 </details>
 
 <details>
-<summary><b>🧱 Prototype architecture and technologies</b></summary>
+<summary><b>🧱 Arquitetura e tecnologias do protótipo</b></summary>
 
-The application follows a layered architecture, separating the interface, the processing logic and data
-persistence.
+A aplicação segue uma arquitetura organizada em camadas, separando a interface, a lógica de
+processamento e a persistência dos dados.
 
 ```mermaid
 flowchart TD
-    U["👤 User"] --> UI["🖥️ Streamlit interface<br/>navigation and forms"]
-    UI --> L["⚙️ Python logic<br/>rules and data processing"]
-    L --> DB[("💾 SQLite database<br/>data/calibracao.db")]
-    DB --> D["Equipment, plans, points<br/>and calibration records"]
+    U["👤 Usuário"] --> UI["🖥️ Interface Streamlit<br/>navegação e formulários"]
+    UI --> L["⚙️ Lógica em Python<br/>regras e processamento dos dados"]
+    L --> DB[("💾 Banco SQLite<br/>data/calibracao.db")]
+    DB --> D["Equipamentos, planos, pontos<br/>e registros de calibração"]
 ```
 
-And how the project files connect:
+E como os arquivos do projeto se conectam:
 
 ```mermaid
 flowchart LR
     BAT["Abrir_CALIB.bat"] --> MAIN["main.py"]
-    INI["iniciar_calib.py<br/>(executable)"] --> MAIN
+    INI["iniciar_calib.py<br/>(executável)"] --> MAIN
     MAIN --> INT["app/interface.py"]
     MAIN --> CAL["app/services/calibracao_service.py"]
     MAIN --> LIX["app/services/lixeira_service.py"]
@@ -935,36 +943,36 @@ flowchart LR
     LIX --> DBPY
     MAIN --> DBPY
     DBPY --> SQL[("data/calibracao.db")]
-    DBPY -.->|backup before migration| BK[("data/backups/")]
+    DBPY -.->|backup antes da migração| BK[("data/backups/")]
 ```
 
-| Technology | Use in the project |
+| Tecnologia | Aplicação no projeto |
 |---|---|
-| Python | Implementation of the application's logic and rules. |
-| Streamlit | Building the interactive interface. |
-| SQLite | Structured data storage. |
-| Pandas | Manipulation and organization of tabular data. |
-| Matplotlib | Equipment trend chart, exportable as PNG. |
-| PyInstaller | Packaging as a Windows executable (`Sistema_de_Calibracao.spec`). |
-| unittest | Automated tests for the recycle bin and the migration. |
-| Git | Source code version control. |
-| GitHub | Repository hosting and documentation. |
+| Python | Implementação da lógica e das regras da aplicação. |
+| Streamlit | Construção da interface interativa. |
+| SQLite | Armazenamento estruturado dos dados. |
+| Pandas | Manipulação e organização de dados tabulares. |
+| Matplotlib | Gráfico de tendência do equipamento, exportável em PNG. |
+| PyInstaller | Empacotamento em executável para Windows (`Sistema_de_Calibracao.spec`). |
+| unittest | Testes automáticos da lixeira e da migração. |
+| Git | Controle de versão do código-fonte. |
+| GitHub | Hospedagem e documentação do repositório. |
 </details>
 
 <details>
-<summary><b>💾 Prototype data model</b></summary>
+<summary><b>💾 Modelo de dados do protótipo</b></summary>
 
-Tables created by `app/database/db.py` (main fields):
+Tabelas criadas por `app/database/db.py` (principais campos):
 
 ```mermaid
 erDiagram
-    tipos_instrumento ||--o{ planos_calibracao : "classifies"
-    tipos_instrumento ||--o{ equipamentos : "classifies"
-    planos_calibracao ||--o{ pontos_plano : "defines"
-    planos_calibracao ||--o{ equipamentos : "is applied to"
-    equipamentos ||--o{ calibracoes : "receives"
-    calibracoes ||--o{ pontos_calibracao : "records"
-    pontos_plano |o--o{ pontos_calibracao : "originates"
+    tipos_instrumento ||--o{ planos_calibracao : "classifica"
+    tipos_instrumento ||--o{ equipamentos : "classifica"
+    planos_calibracao ||--o{ pontos_plano : "define"
+    planos_calibracao ||--o{ equipamentos : "é aplicado a"
+    equipamentos ||--o{ calibracoes : "recebe"
+    calibracoes ||--o{ pontos_calibracao : "registra"
+    pontos_plano |o--o{ pontos_calibracao : "origina"
 
     tipos_instrumento {
         int id PK
@@ -1032,137 +1040,138 @@ erDiagram
 ```
 
 > [!TIP]
-> The `excluido_em` and `motivo_exclusao` columns (equipment, calibrations, plans and plan points) implement the
-> recycle bin through **soft delete**.
+> As colunas `excluido_em` e `motivo_exclusao` (equipamentos, calibrações, planos e pontos dos planos)
+> implementam a lixeira por **exclusão lógica**.
 </details>
 
 <details>
-<summary><b>🧺 Prototype recycle bin (rules, migration and backup)</b></summary>
+<summary><b>🧺 Lixeira do protótipo (regras, migração e backup)</b></summary>
 
 > [!IMPORTANT]
-> **Update: recycle bin and visual results.** Soft delete, safe restore, protected permanent deletion, colored
-> results and schedule improvements. The migration creates an **automatic backup** before adding the recycle bin
-> fields.
+> **Atualização: lixeira e resultados visuais.** Exclusão lógica, restauração segura, exclusão permanente
+> protegida, resultados coloridos e melhorias no cronograma. A migração cria **backup automático** antes de
+> adicionar os campos da lixeira.
 >
-> See [the rules, modified files and validation](docs/ATUALIZACAO_LIXEIRA.md) (in Portuguese).
+> Consulte [as regras, os arquivos modificados e a validação](docs/ATUALIZACAO_LIXEIRA.md).
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active
-    Active --> RecycleBin: Send to recycle bin (confirmation + optional reason)
-    RecycleBin --> Active: Restore (parent must be active)
-    RecycleBin --> Deleted: Type EXCLUIR (no dependencies)
-    Deleted --> [*]
+    [*] --> Ativo
+    Ativo --> Lixeira: Enviar para a lixeira (confirmação + motivo opcional)
+    Lixeira --> Ativo: Restaurar (pai precisa estar ativo)
+    Lixeira --> Apagado: Digitar EXCLUIR (sem dependências)
+    Apagado --> [*]
 ```
 
 <details>
-<summary><b>📜 Recycle bin rules</b> (click to expand)</summary>
+<summary><b>📜 Regras da lixeira</b> (clique para expandir)</summary>
 
-- The **Send to recycle bin** actions appear in equipment editing, in plan and point registration/editing and in
-  the calibration details. They require confirmation and accept an optional reason.
-- Deleting a parent does not send its children individually to the recycle bin; links and historical snapshots
-  remain stored.
-- Deleted equipment hides its calibrations from operations; a deleted plan prevents new calibrations and hides its
-  operational points. Past history remains available for lookup.
-- Restore the plan first (to restore points/equipment) and the equipment (to restore its calibrations). Restoring
-  does not reactivate a record that was already inactive.
-- Permanent deletion requires typing **EXCLUIR** ("delete"). Calibrations are never permanently deleted in this
-  version; records with history or dependencies cannot be deleted. There is no cascade deletion.
-- The overdue indicators use the last **visible** calibration of each piece of equipment; the original stored
-  dates are not overwritten by the recycle bin.
+- As ações **Enviar para a lixeira** aparecem na edição do equipamento, no cadastro/edição de planos e
+  pontos e nos detalhes da calibração. Exigem confirmação e aceitam motivo opcional.
+- Excluir um pai não envia os filhos individualmente à lixeira; vínculos e snapshots históricos continuam
+  armazenados.
+- Equipamento excluído oculta suas calibrações das operações; plano excluído impede novas calibrações e
+  oculta seus pontos operacionais. Históricos já realizados continuam consultáveis.
+- Restaure primeiro o plano (para restaurar pontos/equipamentos) e o equipamento (para restaurar suas
+  calibrações). A restauração não reativa um registro que já estava inativo.
+- A exclusão permanente exige digitar **EXCLUIR**. Calibrações nunca são apagadas permanentemente nesta
+  versão; registros com histórico ou dependências não podem ser apagados. Não há exclusão em cascata.
+- Os indicadores de vencimento usam a última calibração **visível** de cada equipamento; as datas
+  originais armazenadas não são sobrescritas pela lixeira.
 
 </details>
 
 <details>
-<summary><b>🛡️ Migration and backup</b></summary>
+<summary><b>🛡️ Migração e backup</b></summary>
 
-- Adds `excluido_em TEXT` and `motivo_exclusao TEXT` and creates indexes; it is transactional and can be run again.
-- Before the first migration, the application checks integrity and foreign keys and saves a copy in
-  `data/backups/calibracao_antes_lixeira_<date_time>.db`. If the copy fails, the migration does not proceed.
-- The database stays in `data/calibracao.db`.
+- Adiciona `excluido_em TEXT` e `motivo_exclusao TEXT` e cria índices; é transacional e pode ser
+  executada novamente.
+- Antes da primeira migração, a aplicação verifica integridade e chaves estrangeiras e salva uma cópia em
+  `data/backups/calibracao_antes_lixeira_<data_hora>.db`. Se a cópia falhar, a migração não prossegue.
+- O banco continua em `data/calibracao.db`.
 
 </details>
 </details>
 
 <details>
-<summary><b>🧪 Prototype tests</b></summary>
+<summary><b>🧪 Testes do protótipo</b></summary>
 
-The tests copy the database to temporary directories in `tests`, never run deletions on the original and check:
+Os testes copiam o banco para diretórios temporários em `tests`, nunca executam exclusões no original e
+conferem:
 
-- preservation of all previous fields, including uncertainties, and idempotent migration;
-- deletion/restoration of the four types and the original links;
-- restoration blocked when the parent is deleted;
-- blocking of permanent deletions with history/dependencies;
-- confirmation, cancellation and allowed permanent deletion;
-- filters, search, messages and application restart;
-- colors sent to the result cells, the schedule and chart generation;
-- database integrity with no foreign key violations.
+- preservação de todos os campos anteriores, inclusive incertezas, e migração idempotente;
+- exclusão/restauração dos quatro tipos e vínculos originais;
+- restauração bloqueada quando o pai está excluído;
+- bloqueio de exclusões permanentes com histórico/dependências;
+- confirmação, cancelamento e exclusão permanente permitida;
+- filtros, pesquisa, mensagens e nova inicialização da aplicação;
+- cores enviadas às células de resultado, cronograma e geração do gráfico;
+- banco íntegro e sem violações de chaves estrangeiras.
 </details>
 
-## 📁 Repository Structure
+## 📁 Estrutura do Repositório
 
 ```text
 SistemaCalibracao/
-├── src/calibracao/             # 🟢 final program (PySide6)
-│   ├── interface/              #    window, tabs, components, charts, PDF reports, themes, icons
-│   ├── regras/                 #    evaluation, schedule, status, recycle bin, lock, KPIs, report
-│   ├── dados/                  #    repository, database schema, backup, official location, certificates
-│   ├── importacao/             #    reading and interpreting the original spreadsheet
-│   └── lancador.py             #    lightweight .exe that opens the program over the network
-├── tests/                      # 410 automated tests (pytest, fictitious data)
-├── empacotamento/              # building the .exe and assembling the delivery package
+├── src/calibracao/             # 🟢 programa final (PySide6)
+│   ├── interface/              #    janela, abas, componentes, gráficos, relatórios em PDF, temas, ícones
+│   ├── regras/                 #    avaliação, cronograma, condição, lixeira, trava, indicadores, relatório
+│   ├── dados/                  #    repositório, estrutura do banco, backup, lugar oficial, certificados
+│   ├── importacao/             #    leitura e interpretação da planilha original
+│   └── lancador.py             #    .exe leve que abre o programa pela rede
+├── tests/                      # 410 testes automáticos (pytest, dados fictícios)
+├── empacotamento/              # geração do .exe e montagem do pacote de entrega
 ├── docs/
-│   ├── decisoes/               # ADRs: architecture decisions (in Portuguese)
-│   └── telas/                  # screenshots (fictitious data)
-├── pyproject.toml              # version, dependencies, pytest and ruff
+│   ├── decisoes/               # ADRs: decisões de arquitetura
+│   └── telas/                  # fotos das telas (dados fictícios)
+├── pyproject.toml              # versão, dependências, pytest e ruff
 │
-│   # 🧪 Streamlit prototype (historical record)
-├── app/                        # prototype database, services and interface
-│   ├── database/db.py          # connection, database creation, migrations and backup
-│   ├── services/               # calibrations, recycle bin and reference uncertainties
-│   └── interface.py            # semantic colors and recycle bin screens
-├── assets/                     # interface resources (logo)
-├── scripts/                    # administrative utilities (import, validation, cleanup)
-├── main.py                     # prototype entry point
-├── iniciar_calib.py            # prototype executable launcher
-├── Abrir_CALIB.bat             # prototype shortcut on Windows
-├── Sistema_de_Calibracao.spec  # prototype PyInstaller configuration
-├── requirements.txt            # prototype dependencies
-├── .vscode/                    # run configuration in VS Code
-├── README.md                   # this page (English)
-└── README.pt-BR.md             # this page (Portuguese)
+│   # 🧪 protótipo Streamlit (registro histórico)
+├── app/                        # banco, serviços e interface do protótipo
+│   ├── database/db.py          # conexão, criação do banco, migrações e backup
+│   ├── services/               # calibrações, lixeira e incertezas de referência
+│   └── interface.py            # cores semânticas e telas da lixeira
+├── assets/                     # recursos da interface (logo)
+├── scripts/                    # utilitários administrativos (importação, validação, limpeza)
+├── main.py                     # ponto de entrada do protótipo
+├── iniciar_calib.py            # inicializador do executável do protótipo
+├── Abrir_CALIB.bat             # atalho do protótipo no Windows
+├── Sistema_de_Calibracao.spec  # configuração do PyInstaller do protótipo
+├── requirements.txt            # dependências do protótipo
+├── .vscode/                    # configuração de execução no VS Code
+└── README.md
 ```
 
 > [!CAUTION]
-> The old fix/import/cleanup scripts are earlier administrative utilities and **must not** be used in the normal
-> deletion flow, which is now the Recycle bin.
+> Os scripts antigos de correção/importação/limpeza são utilitários administrativos anteriores e **não**
+> devem ser usados no fluxo normal de exclusão, que agora é a Lixeira.
 
-## 🏅 Applications and Skills Demonstrated
+## 🏅 Aplicações e Competências Demonstradas
 
-| | Skill |
+| | Competência |
 |---|---|
-| 🐍 | Application development in Python. |
-| 🖥️ | Building interfaces with Streamlit (prototype) and desktop with PySide6 (final program). |
-| 🌐 | Simultaneous use from a network folder without a server: edit lock and a network-ready database. |
-| 📈 | Visualization of technical data (trend chart with uncertainty and tolerance). |
-| 📊 | User-configurable KPI dashboard and automatic PDF reports. |
-| 🎨 | Interface with light and dark themes switched in real time and standardized icons. |
-| 🗃️ | Relational data modeling and persistence, with automatic schema migration. |
-| 📐 | Applied metrology: conformity assessment taking measurement uncertainty into account. |
-| 🧪 | Automated tests and layered architecture, with rules independent of the screen. |
-| 📥 | Data migration from a legacy spreadsheet, faithful to the source and with a checking report. |
-| 📋 | Digitization of quality processes. |
-| 🔗 | Organization and traceability of technical information. |
-| 🧩 | Structuring software to solve operational problems. |
-| 🤖 | Use of AI (Claude Code) as a development tool, with the author in control of the rules. |
+| 🐍 | Desenvolvimento de aplicações em Python. |
+| 🖥️ | Construção de interfaces com Streamlit (protótipo) e desktop com PySide6 (programa final). |
+| 🌐 | Uso simultâneo em pasta de rede sem servidor: trava de edição e banco preparado para rede. |
+| 📈 | Visualização de dados técnicos (gráfico de tendência com incerteza e tolerância). |
+| 📊 | Painel de indicadores configurável pelo usuário e relatórios automáticos em PDF. |
+| 🎨 | Interface com tema claro e escuro trocado em tempo real e ícones padronizados. |
+| 🗃️ | Modelagem e persistência de dados relacionais, com migração automática da estrutura. |
+| 📐 | Metrologia aplicada: avaliação de conformidade considerando a incerteza de medição. |
+| 🧪 | Testes automatizados e arquitetura em camadas, com regras independentes da tela. |
+| 📥 | Migração de dados de planilha legada, fiel à origem e com relatório de conferência. |
+| 📋 | Digitalização de processos de qualidade. |
+| 🔗 | Organização e rastreabilidade de informações técnicas. |
+| 🧩 | Estruturação de software para resolução de problemas operacionais. |
+| 🤖 | Uso de IA (Claude Code) como ferramenta de desenvolvimento, com o autor no controle das regras. |
 
 ---
 
 <p align="center">
-  <b>Software development project applied to quality management, focused on data organization, process
-  digitization and improved operational efficiency.</b>
+  <b>Projeto de desenvolvimento de software aplicado à gestão da qualidade, com foco na organização de
+  dados, digitalização de processos e melhoria da eficiência operacional.</b>
 </p>
 
 <p align="center">
-  🌐 <a href="README.pt-BR.md">Ler esta página em português</a>
+  🌐 <a href="README.en.md">Read this page in English</a>
 </p>

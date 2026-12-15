@@ -85,50 +85,9 @@ administrativos e melhoria contínua em um cenário relacionado à **gestão da 
 | Certificados guardados em **pasta física de papel**. | **PDF do certificado** anexado a cada calibração e aba **Certificados**. | Certificado aberto com **um clique**, conferido contra alteração (SHA-256). |
 | Nenhuma visão de **custos e prazos**; relatório montado à mão. | **Painel de indicadores** montado pelo próprio usuário + **relatório do mês em PDF**, guardado sozinho. | Custo, prazo e instrumentos **mais perto do limite** numa tela; relatório pronto no 1º dia do mês. |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-mindmap
-  root((Gestão de Calibração))
-    Instrumentos
-      Cadastro e edição
-      Condição e histórico
-      Reserva e orientação indicativa
-    Planos e pontos
-      Numéricos
-      Limite máx/mín
-      Classe
-      Critério e verificação
-      Incerteza U
-    Calibrações
-      Avaliação automática com U
-      Parecer final
-      Correção com registro
-      Gráfico de tendência
-    Cronograma
-      Vencidas
-      Mês atual e seguinte
-      Qualquer mês e projeção
-      Custo estimado
-    Rede
-      Trava de edição
-      Modo consulta
-      Backup diário
-      Proteção contra cópia
-    Lixeira
-      Exclusão lógica
-      Restauração segura
-      Exclusão permanente protegida
-    Certificados
-      PDF por calibração
-      Conferência contra alteração
-    Indicadores e relatórios
-      Painel montado pelo usuário
-      Relatório do mês e do ano em PDF
-      Guardado sozinho
-    Aparência
-      Modo claro e escuro
-      Ícones Material Symbols
-```
+<p align="center">
+  <img src="docs/img/mm_README_1.svg" alt="Diagrama 1"/>
+</p>
 
 ### 🎯 Objetivos
 
@@ -338,15 +297,9 @@ instrumentos daquele grupo —, seguidos das abas de trabalho:
 Nada é apagado direto: excluir manda para a **Lixeira** (exclusão lógica), de onde se restaura ou se
 exclui de vez.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-stateDiagram-v2
-    [*] --> Ativo
-    Ativo --> Lixeira: Enviar para a lixeira (confirmação + motivo opcional)
-    Lixeira --> Ativo: Restaurar (pai precisa estar ativo)
-    Lixeira --> Apagado: Digitar EXCLUIR (sem dependências)
-    Apagado --> [*]
-```
+<p align="center">
+  <img src="docs/img/mm_README_2.svg" alt="Diagrama 2"/>
+</p>
 
 - Restaurar exige que o "pai" esteja ativo (o plano para os pontos, o instrumento para as calibrações).
 - Excluir de vez só digitando **EXCLUIR**, e nunca o que tem dependências; calibração registrada por
@@ -361,34 +314,9 @@ stateDiagram-v2
 Cada ponto de calibração é avaliado considerando a **incerteza de medição (U)**: a faixa completa
 `[valor − U, valor + U]` precisa ficar dentro dos limites do ponto.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart TD
-    A["Valor do certificado"] --> B{"Incerteza (U)<br/>informada?"}
-    B -->|Não| N["⚪ Não avaliado<br/>(não deixa salvar)"]
-    B -->|"Não se aplica<br/>(- ou N/A)"| V["Avaliado só pelo valor"]
-    B -->|Sim| C["Faixa = erro ± U"]
-    C --> D{"Faixa inteira dentro<br/>da tolerância?"}
-    V --> D
-    D -->|Sim| OK["🟢 Aprovado"]
-    D -->|Não| NOK["🔴 Reprovado"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class A cor0
-    class B cor1
-    class N cor2
-    class V cor3
-    class C cor4
-    class D cor5
-    class OK cor6
-    class NOK cor7
-```
+<p align="center">
+  <img src="docs/img/mm_README_3.svg" alt="Diagrama 3"/>
+</p>
 
 | Tipo de ponto | Como é avaliado |
 |---|---|
@@ -400,54 +328,15 @@ flowchart TD
 O **desvio final** mostrado na tela é o desvio somado à U do lado mais perto da tolerância — é o número
 que decide o resultado:
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    E["Valor encontrado<br/>9,8"] --> D["Desvio encontrado<br/>9,8 − 10 = −0,2"]
-    D --> F{"± U (0,1)"}
-    F -->|"−0,3 (mais perto de −0,5)"| R["Desvio final −0,3<br/>dentro de ± 0,5 → ✅"]
-    F -.->|"−0,1 (mais longe)"| X["descartado"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class E cor0
-    class D cor1
-    class F cor2
-    class U cor3
-    class R cor4
-    class X cor5
-```
+<p align="center">
+  <img src="docs/img/mm_README_4.svg" alt="Diagrama 4"/>
+</p>
 
 Depois dos pontos, **quem analisa** decide o parecer final:
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    M["Pontos medidos<br/>(com U)"] --> A["Resultado pelos pontos<br/>automático"]
-    A --> P{"Parecer final<br/>(quem analisa)"}
-    P -->|Aprovado| U["🟢 Em uso"]
-    P -->|Orientação indicativa| O["🟡 Em uso + marca de<br/>orientação indicativa"]
-    P -->|Reprovado - Desativado| D["⚫ Desativado<br/>sai do cronograma"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class M cor0
-    class A cor1
-    class P cor2
-    class U cor3
-    class O cor4
-    class D cor5
-```
+<p align="center">
+  <img src="docs/img/mm_README_5.svg" alt="Diagrama 5"/>
+</p>
 
 | Cor | Situação |
 |---|---|
@@ -468,54 +357,15 @@ flowchart LR
 O programa segue uma arquitetura em camadas: a **tela** não conhece SQL, e as **regras** não conhecem
 nem a tela nem o banco — por isso são testadas sozinhas.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart TD
-    U["👤 Usuário"] --> UI["🖥️ Interface PySide6<br/>janela, abas, gráfico"]
-    UI --> R["📦 Repositório<br/>única porta para o banco"]
-    R --> G["⚙️ Regras<br/>avaliação, cronograma, condição,<br/>lixeira, trava, localização"]
-    R --> DB[("💾 SQLite<br/>pasta de rede")]
-    DB -.->|1x por dia| BK[("🗄️ backup/<br/>últimas 30 cópias")]
-    P["📊 Planilha original<br/>(somente leitura)"] --> I["📥 Importador"] --> DB
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class U cor0
-    class UI cor1
-    class R cor2
-    class G cor3
-    class DB cor4
-    class BK cor5
-    class P cor6
-    class I cor7
-```
+<p align="center">
+  <img src="docs/img/mm_README_6.svg" alt="Diagrama 6"/>
+</p>
 
 Distribuição na rede, sem servidor:
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    REDE["📁 Pasta da rede<br/>Calibração de Instrumentos.exe<br/>(lançador, 2,5 MB)"] -->|"1x por versão"| PC["💻 Cópia do programa<br/>no computador"]
-    PC -->|"abre em ~2 s"| APP["🖥️ Programa"]
-    APP <-->|"lê e grava"| DB[("💾 Banco na rede<br/>um só para todos")]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class REDE cor0
-    class PC cor1
-    class APP cor2
-    class DB cor3
-```
+<p align="center">
+  <img src="docs/img/mm_README_7.svg" alt="Diagrama 7"/>
+</p>
 
 | Tecnologia | Aplicação no projeto |
 |---|---|
@@ -540,116 +390,9 @@ flowchart LR
 Principais tabelas do programa final (estrutura na versão 9, atualizada sozinha a cada versão; as
 tabelas da 1.2.0 entraram sem mudar a versão, para a versão anterior ainda abrir o banco):
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-erDiagram
-    planos ||--o{ pontos_plano : "define"
-    planos ||--o{ instrumentos : "é aplicado a"
-    instrumentos ||--o{ calibracoes : "recebe"
-    instrumentos ||--o{ condicoes : "histórico de condição"
-    instrumentos ||--o{ marcas_indicativa : "histórico da marca"
-    calibracoes ||--o{ pontos_calibracao : "registra (com foto do plano)"
-    calibracoes ||--o{ correcoes_calibracao : "auditoria"
-    pontos_plano |o--o{ pontos_calibracao : "origina"
-    calibracoes ||--o| certificados : "PDF do certificado"
-
-    instrumentos {
-        int id PK
-        text codigo
-        text tipo
-        text localizacao
-        text faixa
-        text resolucao
-        int periodicidade_meses
-        int plano_id FK
-        int exige_calibracao
-        text primeira_prevista
-        text excluido_em
-    }
-    planos {
-        int id PK
-        text nome
-        text excluido_em
-    }
-    pontos_plano {
-        int id PK
-        int plano_id FK
-        text tipo
-        real valor_nominal
-        real tolerancia_inferior
-        real tolerancia_superior
-        real valor_minimo
-        real valor_maximo
-        real incerteza
-        int incerteza_nao_aplica
-    }
-    calibracoes {
-        int id PK
-        int instrumento_id FK
-        text data_calibracao
-        text data_proxima
-        text resultado
-        text parecer_final
-        real custo_calibracao
-        text motivo_atraso
-        text excluido_em
-    }
-    pontos_calibracao {
-        int id PK
-        int calibracao_id FK
-        real valor
-        real incerteza
-        real tolerancia_inferior
-        real tolerancia_superior
-        text resultado
-    }
-    condicoes {
-        int id PK
-        int instrumento_id FK
-        text condicao
-        text data
-        int calibracao_id FK
-    }
-    marcas_indicativa {
-        int id PK
-        int instrumento_id FK
-        int marcada
-        text data
-    }
-    correcoes_calibracao {
-        int id PK
-        int calibracao_id FK
-        text quando
-        text usuario
-        text mudancas
-    }
-    trava_edicao {
-        text usuario
-        text computador
-        text ultimo_sinal
-        text pedido_usuario
-    }
-    certificados {
-        int id PK
-        int calibracao_id FK
-        text arquivo
-        text sha256
-        text enviado_por
-        text excluido_em
-    }
-    graficos_painel {
-        int id PK
-        text definicao
-        text excluido_em
-    }
-    relatorios {
-        int id PK
-        text periodo
-        text arquivo
-        text sha256
-        text gerado_em
-    }
-```
+<p align="center">
+  <img src="docs/img/mm_README_8.svg" alt="Diagrama 8"/>
+</p>
 
 > [!TIP]
 > As colunas `excluido_em` e `motivo_exclusao` implementam a Lixeira por **exclusão lógica**; a tabela
@@ -700,27 +443,9 @@ faixas, versão na tela) — e está **em uso na empresa desde novembro de 2026*
 <details open>
 <summary><b>📥 Fase 1 — Importador da planilha</b></summary>
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    P["📊 Planilha de cronograma<br/>(somente leitura)"] --> I["⚙️ Importador"]
-    I --> B[("💾 Banco novo<br/>instrumentos, planos e pontos")]
-    I --> R["📋 Relatório de conferência"]
-    R --> H["👤 Revisão humana"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class P cor0
-    class I cor1
-    class B cor2
-    class R cor3
-    class H cor4
-```
+<p align="center">
+  <img src="docs/img/mm_README_9.svg" alt="Diagrama 9"/>
+</p>
 
 **Fase 1 — Importador da planilha.** O programa substitui uma planilha de cronograma grande e difícil de
 manter. O importador lê a planilha **sem alterá-la** e monta o banco novo com tudo o que é preciso para
@@ -749,31 +474,9 @@ não conhece a tela nem o banco, e cada uma foi definida junto com quem usa o si
 | Lixeira | Calibração registrada por engano **pode** ser excluída permanentemente. |
 | Desativação | Novo: instrumento que deixou de ser usado vai para **Desativados**, com motivo e data, e pode ser **reativado** sem perder o histórico. |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart TD
-    A["Valor do certificado"] --> B{"Incerteza (U)<br/>informada?"}
-    B -->|Não| N["⚪ Não avaliado<br/>(não deixa salvar)"]
-    B -->|Sim| C["Faixa = erro ± U"]
-    C --> D{"Faixa inteira dentro<br/>da tolerância?"}
-    D -->|Sim| OK["🟢 Aprovado"]
-    D -->|Não| NOK["🔴 Reprovado"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class A cor0
-    class B cor1
-    class N cor2
-    class C cor3
-    class D cor4
-    class OK cor5
-    class NOK cor6
-```
+<p align="center">
+  <img src="docs/img/mm_README_10.svg" alt="Diagrama 10"/>
+</p>
 </details>
 
 <details>
@@ -790,27 +493,9 @@ e às vezes é aberto por mais de uma pessoa. O banco foi preparado para isso:
 | Histórico confiável | Cada calibração guarda uma **"foto" dos pontos do plano** (nominal, tolerância, incerteza) do dia em que foi feita: corrigir o plano depois não altera calibrações antigas. |
 | Atualizações do programa | O banco antigo é **atualizado sozinho** para a estrutura nova, sem perder dados. |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    T["🖥️ Tela"] --> R["📦 Repositório"]
-    R --> G["⚙️ Regras<br/>avaliação, cronograma, lixeira"]
-    R --> B[("💾 SQLite<br/>pasta de rede")]
-    B -.->|1x por dia| K[("🗄️ backup/<br/>últimas 30 cópias")]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class T cor0
-    class R cor1
-    class G cor2
-    class B cor3
-    class K cor4
-```
+<p align="center">
+  <img src="docs/img/mm_README_11.svg" alt="Diagrama 11"/>
+</p>
 </details>
 
 <details>
@@ -830,29 +515,9 @@ com significado fixo (verde = certo, vermelho = problema, amarelo = aviso). Nas 
 | **Cronograma** | Situação de cada instrumento no mês, com filtro e o parecer da última calibração. |
 | **Lixeira** | Restaurar o que foi registrado por engano ou excluir de vez (só digitando EXCLUIR). |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    M["Pontos medidos<br/>(com U)"] --> A["Resultado pelos pontos<br/>automático"]
-    A --> P{"Parecer final<br/>(quem analisa)"}
-    P -->|Aprovado| U["🟢 Em uso"]
-    P -->|Orientação indicativa| O["🟡 Orientação indicativa<br/>segue no cronograma"]
-    P -->|Reprovado - Desativado| D["⚫ Desativado<br/>sai do cronograma"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class M cor0
-    class A cor1
-    class P cor2
-    class U cor3
-    class O cor4
-    class D cor5
-```
+<p align="center">
+  <img src="docs/img/mm_README_12.svg" alt="Diagrama 12"/>
+</p>
 
 | Novidade | O que mudou |
 |---|---|
@@ -862,23 +527,9 @@ flowchart LR
 | **Uso por várias pessoas na rede** | **Trava de edição**: quem abre primeiro edita; os outros entram em modo consulta (botões de mudar escondidos, campos travados, dados se atualizando sozinhos). Um texto discreto no canto mostra o modo e quem está editando; clicar nele **pede a edição**, e quem edita escolhe liberar ou continuar. A trava se libera sozinha se o computador travar ou ficar 30 minutos parado. |
 | **Desempenho** | Medido com 20 anos de uso simulado (2.000 calibrações): banco com **2,4 MB** e cronograma calculado em **0,014 s** — o oposto da planilha, que travava por excesso de abas e fórmulas. |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-sequenceDiagram
-    participant A as 👤 Quem edita
-    participant B as 🗄️ Banco (pasta de rede)
-    participant C as 👤 Quem consulta
-    A->>B: pega a trava ao abrir
-    C->>B: abre depois → modo consulta
-    loop a cada 30 s
-        A->>B: sinal "continuo aqui"
-        C->>B: relê os dados
-    end
-    C->>B: clica no texto → pede a edição
-    B-->>A: aviso: liberar ou continuar?
-    A->>B: libera
-    B-->>C: passa para edição
-```
+<p align="center">
+  <img src="docs/img/mm_README_13.svg" alt="Diagrama 13"/>
+</p>
 </details>
 
 <details>
@@ -936,28 +587,9 @@ empresa apareceram ajustes, feitos e aprovados por foto:
 | **Gráfico com as datas certas** | Os pontos de uma calibração ficam na mesma vertical, e embaixo aparecem as datas das próprias calibrações; até 17 pontos, cada um com uma cor bem diferente. |
 | **Calendário no tema escuro** | O calendário das datas estava branco com os dias em branco; agora segue o tema. |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    E["Valor encontrado<br/>9,8"] --> D["Desvio encontrado<br/>9,8 − 10 = −0,2"]
-    D --> F{"± U (0,1)"}
-    F -->|"−0,3 (mais perto de −0,5)"| R["Desvio final −0,3<br/>dentro de ± 0,5 → ✅"]
-    F -.->|"−0,1 (mais longe)"| X["descartado"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class E cor0
-    class D cor1
-    class F cor2
-    class U cor3
-    class R cor4
-    class X cor5
-```
+<p align="center">
+  <img src="docs/img/mm_README_14.svg" alt="Diagrama 14"/>
+</p>
 </details>
 
 <details>
@@ -977,26 +609,9 @@ ir para a rede:
 | **Código com sigla** | Lista "Tipo (SIGLA)" no campo do código e o **próximo número** já preenchido; código repetido em vermelho em tempo real. |
 | **Detalhes** | Título com o código do documento (DQ-05), ícones Material Symbols, calendário em toda data, dinheiro com centavos, linha inteira da lista clicável, botão para renomear plano. |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    C["📏 Calibração<br/>registrada"] --> P["📊 Painel de indicadores"]
-    C --> R["📑 Relatório do mês<br/>(muda sozinho)"]
-    P --> R
-    R -->|"1º dia do mês novo"| F["🔒 Relatório final<br/>guardado + SHA-256"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class C cor0
-    class P cor1
-    class R cor2
-    class F cor3
-```
+<p align="center">
+  <img src="docs/img/mm_README_15.svg" alt="Diagrama 15"/>
+</p>
 </details>
 
 <img width="100%" src="docs/img/gc_pt_sec_11.svg" alt=""/>
@@ -1008,37 +623,9 @@ O protótipo continua no repositório como registro da história do projeto. Aba
 <details>
 <summary><b>🗺️ Mapa do protótipo</b></summary>
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-mindmap
-  root((Gestão de Calibração))
-    Equipamentos
-      Cadastro e edição
-      Tipos de instrumento
-      Vínculo com plano
-    Planos e pontos
-      Numéricos
-      Qualitativos
-      Funcionais
-      Valor mínimo
-    Calibrações
-      Registro por ponto
-      Resultado final
-      Gráfico de tendência
-    Cronograma
-      Vencidas
-      Próximos 30 dias
-      Previstos no mês
-    Lixeira
-      Exclusão lógica
-      Restauração segura
-      Exclusão permanente protegida
-    Tecnologia
-      Python
-      Streamlit
-      SQLite
-      Pandas
-```
+<p align="center">
+  <img src="docs/img/mm_README_16.svg" alt="Diagrama 16"/>
+</p>
 </details>
 
 <details>
@@ -1099,35 +686,9 @@ trabalho:
 Cada ponto de calibração é avaliado considerando a **incerteza de medição (U)**: a faixa completa
 `[valor − U, valor + U]` precisa ficar dentro dos limites do ponto.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart TD
-    A["Valor encontrado no ponto"] --> B{"Valor informado?"}
-    B -->|Não| N["Não informado"]
-    B -->|Sim| C{"Incerteza preenchida?"}
-    C -->|Não| X["Não avaliado: incerteza ausente"]
-    C -->|Sim| D["Faixa = valor ± U"]
-    D --> E{"Faixa dentro do mínimo/máximo e da tolerância em torno do nominal?"}
-    E -->|Sim| OK["✅ Aprovado"]
-    E -->|Não| NOK["❌ Reprovado"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class A cor0
-    class B cor1
-    class N cor2
-    class C cor3
-    class X cor4
-    class D cor5
-    class E cor6
-    class OK cor7
-    class NOK cor0
-```
+<p align="center">
+  <img src="docs/img/mm_README_17.svg" alt="Diagrama 17"/>
+</p>
 
 | Cor | Situação |
 |---|---|
@@ -1148,62 +709,15 @@ flowchart TD
 A aplicação segue uma arquitetura organizada em camadas, separando a interface, a lógica de
 processamento e a persistência dos dados.
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart TD
-    U["👤 Usuário"] --> UI["🖥️ Interface Streamlit<br/>navegação e formulários"]
-    UI --> L["⚙️ Lógica em Python<br/>regras e processamento dos dados"]
-    L --> DB[("💾 Banco SQLite<br/>data/calibracao.db")]
-    DB --> D["Equipamentos, planos, pontos<br/>e registros de calibração"]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class U cor0
-    class UI cor1
-    class L cor2
-    class DB cor3
-    class D cor4
-```
+<p align="center">
+  <img src="docs/img/mm_README_18.svg" alt="Diagrama 18"/>
+</p>
 
 E como os arquivos do projeto se conectam:
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    BAT["Abrir_CALIB.bat"] --> MAIN["main.py"]
-    INI["iniciar_calib.py<br/>(executável)"] --> MAIN
-    MAIN --> INT["app/interface.py"]
-    MAIN --> CAL["app/services/calibracao_service.py"]
-    MAIN --> LIX["app/services/lixeira_service.py"]
-    INT --> LIX
-    CAL --> DBPY["app/database/db.py"]
-    LIX --> DBPY
-    MAIN --> DBPY
-    DBPY --> SQL[("data/calibracao.db")]
-    DBPY -.->|backup antes da migração| BK[("data/backups/")]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class BAT cor0
-    class MAIN cor1
-    class INI cor2
-    class INT cor3
-    class CAL cor4
-    class LIX cor5
-    class DBPY cor6
-    class SQL cor7
-    class BK cor0
-```
+<p align="center">
+  <img src="docs/img/mm_README_19.svg" alt="Diagrama 19"/>
+</p>
 
 | Tecnologia | Aplicação no projeto |
 |---|---|
@@ -1223,81 +737,9 @@ flowchart LR
 
 Tabelas criadas por `app/database/db.py` (principais campos):
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-erDiagram
-    tipos_instrumento ||--o{ planos_calibracao : "classifica"
-    tipos_instrumento ||--o{ equipamentos : "classifica"
-    planos_calibracao ||--o{ pontos_plano : "define"
-    planos_calibracao ||--o{ equipamentos : "é aplicado a"
-    equipamentos ||--o{ calibracoes : "recebe"
-    calibracoes ||--o{ pontos_calibracao : "registra"
-    pontos_plano |o--o{ pontos_calibracao : "origina"
-
-    tipos_instrumento {
-        int id PK
-        text nome
-        text descricao
-        int ativo
-    }
-    planos_calibracao {
-        int id PK
-        int tipo_instrumento_id FK
-        text nome
-        text faixa
-        text resolucao
-        int periodicidade_meses
-        text excluido_em
-    }
-    pontos_plano {
-        int id PK
-        int plano_id FK
-        int ordem
-        text tipo_ponto
-        real valor_nominal
-        text unidade
-        real tolerancia_inferior
-        real tolerancia_superior
-        text incerteza
-        real valor_minimo
-        real valor_maximo
-        text excluido_em
-    }
-    equipamentos {
-        int id PK
-        text codigo
-        text descricao
-        int tipo_instrumento_id FK
-        int plano_id FK
-        text fabricante
-        text modelo
-        text localizacao
-        text responsavel
-        int periodicidade_meses
-        text data_proxima_calibracao
-        text excluido_em
-    }
-    calibracoes {
-        int id PK
-        int equipamento_id FK
-        text data_calibracao
-        text data_proxima_calibracao
-        text laboratorio
-        text certificado
-        text resultado_final
-        text responsavel
-        text excluido_em
-    }
-    pontos_calibracao {
-        int id PK
-        int calibracao_id FK
-        int ponto_plano_id FK
-        real valor_nominal
-        real valor_encontrado
-        text incerteza
-        text resultado
-    }
-```
+<p align="center">
+  <img src="docs/img/mm_README_20.svg" alt="Diagrama 20"/>
+</p>
 
 > [!TIP]
 > As colunas `excluido_em` e `motivo_exclusao` (equipamentos, calibrações, planos e pontos dos planos)
@@ -1314,15 +756,9 @@ erDiagram
 >
 > Consulte [as regras, os arquivos modificados e a validação](docs/ATUALIZACAO_LIXEIRA.md).
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-stateDiagram-v2
-    [*] --> Ativo
-    Ativo --> Lixeira: Enviar para a lixeira (confirmação + motivo opcional)
-    Lixeira --> Ativo: Restaurar (pai precisa estar ativo)
-    Lixeira --> Apagado: Digitar EXCLUIR (sem dependências)
-    Apagado --> [*]
-```
+<p align="center">
+  <img src="docs/img/mm_README_21.svg" alt="Diagrama 21"/>
+</p>
 
 <details>
 <summary><b>📜 Regras da lixeira</b> (clique para expandir)</summary>

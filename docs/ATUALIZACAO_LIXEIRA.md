@@ -8,7 +8,6 @@
 - `app/services/calibracao_service.py`: filtra registros excluídos e impede editar calibrações indisponíveis.
 - `app/interface.py`: cores semânticas reutilizáveis, confirmação, restauração e interface da lixeira.
 - `tests/test_lixeira.py`: testes em cópias temporárias do banco existente.
-- `docs/auditoria_lixeira.json`: comparação dos dados anteriores e posteriores à migração aplicada neste projeto.
 
 ## Migração
 

@@ -43,7 +43,6 @@ extend-exclude = [
     "main_backup_antes_visual.py",
     "notepad adicionar_responsavel.py",
     "adicionar_responsavel.py",
-    "corrigir_datas.py",
     "iniciar_calib.py",
     "app/",
     "scripts/",
